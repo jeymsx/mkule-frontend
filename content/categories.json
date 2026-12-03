@@ -1,0 +1,50 @@
+[
+ {
+  "id": 8,
+  "slug": "culture",
+  "name": "Culture",
+  "count": 2
+ },
+ {
+  "id": 5,
+  "slug": "editorial",
+  "name": "Editorial",
+  "count": 2
+ },
+ {
+  "id": 3,
+  "slug": "features",
+  "name": "Features",
+  "count": 2
+ },
+ {
+  "id": 6,
+  "slug": "grafx",
+  "name": "Grafx",
+  "count": 1
+ },
+ {
+  "id": 9,
+  "slug": "issues",
+  "name": "Issues",
+  "count": 7
+ },
+ {
+  "id": 2,
+  "slug": "news",
+  "name": "News",
+  "count": 4
+ },
+ {
+  "id": 4,
+  "slug": "opinion",
+  "name": "Opinion",
+  "count": 4
+ },
+ {
+  "id": 1,
+  "slug": "uncategorized",
+  "name": "Uncategorized",
+  "count": 0
+ }
+]

@@ -8,9 +8,7 @@ import Footer from "@/components/Footer";
 import RouteLoader from "@/components/RouteLoader";
 import ScrollToTop from "@/components/ScrollToTop";
 import { getLatestIssuePdf } from "@/lib/api";
-import { SITE_URL, toDrivePreview } from "@/lib/format";
-
-export const revalidate = 60;
+import { SITE_URL, toDriveView } from "@/lib/format";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
@@ -38,15 +36,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const latestIssuePdf = await getLatestIssuePdf();
 
   return (
-    <html lang="en">
-      <body className={`${merriweather.variable} ${libreFranklin.variable} antialiased`}>
-        <Header latestIssueUrl={latestIssuePdf ? toDrivePreview(latestIssuePdf) : undefined} />
+    <html lang="en" className={`${merriweather.variable} ${libreFranklin.variable}`}>
+      <body className="antialiased">
+        <Header latestIssueUrl={latestIssuePdf ? toDriveView(latestIssuePdf) : undefined} />
 
         <Suspense fallback={null}>
           <RouteLoader />
         </Suspense>
 
-        {children}
+        <div id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
 
         <Footer />
         <ScrollToTop />

@@ -1,0 +1,21 @@
+{
+  "authors": [
+    { "id": 101, "slug": "andrea-villaroman", "name": "Andrea Mae Villaroman", "description": "Culture writer covering campus art, film and the stories students tell about themselves." },
+    { "id": 102, "slug": "katrina-malabanan", "name": "Katrina Joy Malabanan", "description": "News writer covering gender, health and the communities around Padre Faura." },
+    { "id": 103, "slug": "miguel-sarmiento", "name": "Miguel Antonio Sarmiento", "description": "Features writer following the money behind UP Manila's infrastructure and budget." },
+    { "id": 104, "slug": "paolo-dimaculangan", "name": "Paolo Reyes Dimaculangan", "description": "Opinion columnist writing on data, policy and public trust." },
+    { "id": 105, "slug": "bianca-tandoc", "name": "Bianca Louise Tandoc", "description": "Opinion columnist writing on queer life, faith and everyday prejudice." },
+    { "id": 106, "slug": "rafael-esguerra", "name": "Rafael Esguerra", "description": "News writer covering land, mining and indigenous communities." },
+    { "id": 107, "slug": "editorial-board", "name": "Editorial Board", "description": "The collective voice of The Manila Collegian." }
+  ],
+  "posts": {
+    "84": "bianca-tandoc",
+    "81": "editorial-board",
+    "78": "katrina-malabanan",
+    "72": "miguel-sarmiento",
+    "69": "paolo-dimaculangan",
+    "62": "andrea-villaroman",
+    "59": "rafael-esguerra",
+    "56": "andrea-villaroman"
+  }
+}

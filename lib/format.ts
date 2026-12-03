@@ -39,7 +39,7 @@ export const postAuthor = (post: WPPost) => post._embedded?.author?.[0];
 export const postAuthorName = (post: WPPost) => postAuthor(post)?.name || "Staff";
 export const postCategory = (post: WPPost, fallback = "News") => post._embedded?.["wp:term"]?.[0]?.[0]?.name || fallback;
 export const postImage = (post: WPPost) => post._embedded?.["wp:featuredmedia"]?.[0];
-export const postHref = (post: Pick<WPPost, "slug">) => `/news/${post.slug}`;
+export const postHref = (post: Pick<WPPost, "slug">) => `/news/${encodeURIComponent(post.slug)}`;
 
 /** Google Drive share links → embeddable /preview links. */
 export function toDrivePreview(link: string): string {

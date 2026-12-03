@@ -31,6 +31,8 @@ export interface WPPost {
   date: string;
   modified?: string;
   categories?: number[];
+  /** Author user id. */
+  author?: number;
   title: Rendered;
   excerpt: Rendered;
   content?: Rendered;

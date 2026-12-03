@@ -1,341 +1,227 @@
-import Image from "next/image";
-import ReadingProgress from "@/components/ReadingProgress"; 
 import type { Metadata } from "next";
+import type { ReactElement } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ReadingProgress from "@/components/ReadingProgress";
+import PostImage from "@/components/ui/PostImage";
+import { RelatedCard } from "@/components/ui/ListCards";
+import { EmptyState, Rule, SectionTag } from "@/components/ui/primitives";
+import { getAllPostSlugs, getPost, getRelatedPosts } from "@/lib/api";
+import type { WPPost } from "@/lib/types";
+import {
+  SITE_URL,
+  formatLongDate,
+  formatTime,
+  postAuthor,
+  postAuthorName,
+  postCategory,
+  postHref,
+  postImage,
+  readingTime,
+  toPlainText,
+} from "@/lib/format";
 
-// --- METADATA GENERATION ---
-export async function generateMetadata(
-  { params }: { params: Promise<{ slug: string }> }
-): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getAllPostSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const baseUrl = process.env.NEXT_PUBLIC_WP_URL;
-  // Removed cacheBuster for better production performance
-  const res = await fetch(
-    `${baseUrl}/wp-json/wp/v2/posts?slug=${slug}&_embed`,
-    { next: { revalidate: 60 } }
-  );
+  const res = await getPost(slug);
+  if (!res.ok) return {};
+  if (!res.data) return { title: "Article not found" };
 
-  const data = await res.json();
-  const post = data[0];
-
-  if (!post) {
-    return {
-      title: "Article Not Found | Mkule",
-    };
-  }
-
-  const cleanDescription = post.excerpt.rendered.replace(/<[^>]+>/g, "");
+  const post = res.data;
+  const title = toPlainText(post.title.rendered);
+  const description = toPlainText(post.excerpt.rendered).slice(0, 160);
+  const img = postImage(post)?.source_url;
 
   return {
-    title: `${post.title.rendered} | Mkule`,
-    description: cleanDescription,
+    title,
+    description,
+    alternates: { canonical: `/news/${slug}` },
     openGraph: {
-      title: post.title.rendered,
-      description: cleanDescription,
-      images: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url 
-        ? [post._embedded["wp:featuredmedia"][0].source_url] 
-        : [],
+      type: "article",
+      title,
+      description,
+      publishedTime: post.date,
+      url: `/news/${slug}`,
+      images: img ? [img] : [],
     },
   };
 }
 
-// --- TYPES ---
-interface Post {
-  id: number;
-  date: string;
-  modified: string;
-  slug: string;
-  categories: number[];
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  content: { rendered: string };
-  acf?: {
-    kicker?: string;
-  };
-  _embedded?: {
-    author?: Array<{ 
-        name: string;
-        slug: string; 
-    }>;
-    "wp:featuredmedia"?: Media[];
-    "wp:term"?: Array<Array<{ name: string }>>;
-  };
-}
-
-interface Media {
-  id?: number;
-  source_url: string;
-  caption?: {
-    rendered: string;
-  };
-  alt_text?: string;
-}
-
-// --- HELPERS ---
-function getReadingTime(content: string): number {
-  const wordsPerMinute = 225; 
-  const text = content.replace(/<[^>]*>/g, ""); 
-  const wordCount = text.split(/\s+/).length;
-  return Math.ceil(wordCount / wordsPerMinute);
-}
-
-async function getPost(slug: string) {
-  const baseUrl = process.env.NEXT_PUBLIC_WP_URL;
-  // Removed cacheBuster
-  const res = await fetch(
-    `${baseUrl}/wp-json/wp/v2/posts?slug=${slug}&_embed`,
-    { next: { revalidate: 60 } }
-  );
-  if (!res.ok) return null;
-  const data = await res.json();
-  return data[0] || null;
-}
-
-async function getRelatedPosts(categoryId: number, currentPostId: number) {
-  const baseUrl = process.env.NEXT_PUBLIC_WP_URL;
-  // Removed cacheBuster
-  const res = await fetch(
-    `${baseUrl}/wp-json/wp/v2/posts?categories=${categoryId}&per_page=3&exclude=${currentPostId}&_embed`,
-    { next: { revalidate: 60 } }
-  );
-  if (!res.ok) return [];
-  return res.json();
-}
-
-// --- MAIN COMPONENT ---
-export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Article({ params }: Props) {
   const { slug } = await params;
-  const post: Post = await getPost(slug);
+  const res = await getPost(slug);
 
-  if (!post) {
-    return <div className="p-20 text-center font-serif italic text-gray-500">Post not found</div>;
+  if (!res.ok) {
+    return (
+      <main className="max-w-4xl mx-auto px-6 py-16">
+        <EmptyState tone="error" title="We couldn't load this article.">
+          The newsroom server isn&apos;t responding right now. Please try again in a few minutes.
+        </EmptyState>
+      </main>
+    );
   }
+  if (!res.data) notFound();
 
-  const categoryId = post.categories?.[0];
-  const relatedPosts = categoryId ? await getRelatedPosts(categoryId, post.id) : [];
-  const category = post._embedded?.["wp:term"]?.[0]?.[0]?.name || "News";
-  
-  // Extract Author Details
-  const author = post._embedded?.author?.[0];
-  const authorName = author?.name || "Staff";
-  const authorSlug = author?.slug;
-  
-  // Generate encoded article URL for sharing
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mkule.vercel.app";
-  const articleUrl = `${siteUrl}/news/${slug}`;
+  const post: WPPost = res.data;
+
+  // Tag and related posts come from the same category so they always match.
+  const term = post._embedded?.["wp:term"]?.[0]?.[0];
+  const categoryId = term?.id ?? post.categories?.[0];
+  const related = categoryId ? await getRelatedPosts(categoryId, post.id) : null;
+  const category = toPlainText(postCategory(post));
+
+  const authorName = toPlainText(postAuthorName(post));
+  const authorSlug = postAuthor(post)?.slug;
+  const initial = Array.from(authorName)[0]?.toUpperCase() ?? "S";
+
+  const articleUrl = `${SITE_URL}${postHref(post)}`;
   const encodedUrl = encodeURIComponent(articleUrl);
-  
-  const readingTime = getReadingTime(post.content.rendered);
-  const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
-  // --- JSON-LD SCHEMA ---
+  const media = postImage(post);
+  const body = post.content?.rendered ?? "";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    "headline": post.title.rendered,
-    "image": featuredImage ? [featuredImage] : [],
-    "datePublished": new Date(post.date).toISOString(),
-    "dateModified": new Date(post.modified).toISOString(),
-    "author": [{
-      "@type": "Person",
-      "name": authorName,
-    }],
-    "publisher": {
+    headline: toPlainText(post.title.rendered),
+    image: media?.source_url ? [media.source_url] : [],
+    datePublished: new Date(post.date).toISOString(),
+    dateModified: new Date(post.modified ?? post.date).toISOString(),
+    author: [{ "@type": "Person", name: authorName }],
+    publisher: {
       "@type": "Organization",
-      "name": "Mkule",
-      "logo": {
-        "@type": "ImageObject",
-        "url": `${siteUrl}/logo-header.png`
-      }
+      name: "The Manila Collegian",
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-header.png` },
     },
-    "description": post.excerpt.rendered.replace(/<[^>]+>/g, "").slice(0, 160)
+    description: toPlainText(post.excerpt.rendered).slice(0, 160),
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      
+
       <ReadingProgress />
 
       <main className="max-w-4xl mx-auto px-6 py-16">
-
-        {/* --- 1. METADATA --- */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-brand px-3 py-1 rounded-sm shadow-sm">
-            <h2 className="text-sm font-sans font-black uppercase text-white leading-none">
-              {category}
-            </h2>
-          </div>
-          <div className="h-[1px] flex-1 bg-gray-100" />
-          <div className="flex flex-col items-end">
-            <time className="text-[10px] font-sans font-bold uppercase tracking-widest text-gray-400">
-              {new Date(post.date).toLocaleDateString('en-US', { 
-                month: 'long', 
-                day: 'numeric', 
-                year: 'numeric',
-                timeZone: 'Asia/Manila' 
-              })}
-              {" • "}
-              {new Date(post.date).toLocaleTimeString('en-US', {
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true,
-                timeZone: 'Asia/Manila' 
-              })} PHT
+        <div className="flex flex-wrap items-center gap-3 gap-y-2 mb-6">
+          <SectionTag as="span" size="md">
+            {category}
+          </SectionTag>
+          <Rule className="bg-line-soft" />
+          <div className="ml-auto flex flex-col items-end min-w-0 text-right">
+            <time
+              dateTime={post.date}
+              className="text-[10px] font-sans font-bold uppercase tracking-widest text-subtle"
+            >
+              {formatLongDate(post.date)} • {formatTime(post.date)} PHT
             </time>
             <span className="text-[10px] font-sans font-black uppercase tracking-tighter text-brand">
-                {readingTime} min read
+              {readingTime(post.content?.rendered)} min read
             </span>
           </div>
         </div>
 
-        {/* --- 2. TITLE & KICKER --- */}
         <div className="mb-10">
           {post.acf?.kicker && (
-            <p className="text-xs md:text-sm font-sans font-bold uppercase tracking-[0.15em] text-gray-500 mb-4">
-              {post.acf.kicker}
+            <p className="text-xs md:text-sm font-sans font-bold uppercase tracking-[0.15em] text-muted mb-4 break-words [overflow-wrap:anywhere]">
+              {toPlainText(post.acf.kicker)}
             </p>
           )}
-          
+
           <h1
-            className="text-4xl md:text-6xl font-serif font-black leading-[1.05] tracking-tight"
+            className="text-4xl md:text-6xl font-serif font-black leading-[1.05] tracking-tight break-words [overflow-wrap:anywhere]"
             dangerouslySetInnerHTML={{ __html: post.title.rendered }}
           />
         </div>
 
-        {/* --- 3. BYLINE & SHARE --- */}
-        <div className="flex flex-row flex-wrap items-center justify-between py-6 border-y border-gray-100 mb-12 gap-y-4 gap-x-2">
-          
-          {/* Author Block */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 shrink-0 rounded-full bg-gray-50 flex items-center justify-center font-serif italic text-brand font-bold border border-gray-200">
-              {authorName.charAt(0)}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-4 py-6 border-y border-line-soft mb-12">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div
+              aria-hidden="true"
+              className="w-10 h-10 shrink-0 rounded-full bg-wash flex items-center justify-center font-serif italic text-brand font-bold border border-line"
+            >
+              {initial}
             </div>
-            <div className="flex flex-col justify-center">
-              <p className="text-[10px] font-sans font-black uppercase tracking-widest text-gray-400 leading-none mb-1">Written By</p>
-              
+            <div className="flex flex-col justify-center min-w-0">
+              <p className="text-[10px] font-sans font-black uppercase tracking-widest text-subtle leading-none mb-1">
+                Written By
+              </p>
               {authorSlug ? (
-                <a 
+                <Link
                   href={`/author/${authorSlug}`}
-                  className="font-serif font-bold text-base leading-none text-gray-900 line-clamp-1 hover:text-brand transition-colors duration-300"
+                  className="font-serif font-bold text-base leading-snug text-ink-soft break-words [overflow-wrap:anywhere] hover:text-brand transition-colors duration-200"
                 >
                   {authorName}
-                </a>
+                </Link>
               ) : (
-                <p className="font-serif font-bold text-base leading-none text-gray-900 line-clamp-1">{authorName}</p>
+                <p className="font-serif font-bold text-base leading-snug text-ink-soft break-words [overflow-wrap:anywhere]">
+                  {authorName}
+                </p>
               )}
             </div>
           </div>
 
-          {/* Share Block */}
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:block text-[10px] font-sans font-black uppercase tracking-widest text-gray-400">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:block text-[10px] font-sans font-black uppercase tracking-widest text-subtle">
               Share
             </span>
             <div className="flex gap-2">
-                <ShareButton platform="facebook" url={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} />
-                <ShareButton platform="twitter" url={`https://twitter.com/intent/tweet?url=${encodedUrl}`} />
+              <ShareButton platform="facebook" url={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} />
+              <ShareButton platform="x" url={`https://twitter.com/intent/tweet?url=${encodedUrl}`} />
             </div>
           </div>
-          
         </div>
 
-        {/* --- 4. FEATURED IMAGE --- */}
-        {post._embedded?.["wp:featuredmedia"] && (
+        {media && (
           <figure className="mb-20">
-            <div className="relative w-full h-auto aspect-[16/9] rounded-2xl overflow-hidden shadow-sm">
-                <Image
-                src={post._embedded["wp:featuredmedia"][0].source_url}
-                alt={post._embedded["wp:featuredmedia"][0].alt_text || ""}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 900px"
-                className="object-cover"
-                />
-            </div>
-            {post._embedded["wp:featuredmedia"][0].caption?.rendered && (
-              <figcaption 
-                className="mt-4 text-xs font-sans font-medium text-gray-500 leading-relaxed border-l border-gray-200 pl-4"
-                dangerouslySetInnerHTML={{ __html: post._embedded["wp:featuredmedia"][0].caption.rendered }}
+            <PostImage
+              src={media.source_url}
+              alt={toPlainText(media.alt_text)}
+              priority
+              sizes="(max-width: 896px) 100vw, 848px"
+              className="aspect-[16/9] rounded-2xl shadow-sm"
+            />
+            {media.caption?.rendered && (
+              <figcaption
+                className="mt-4 text-xs font-sans font-medium text-muted leading-relaxed border-l border-line pl-4 break-words"
+                dangerouslySetInnerHTML={{ __html: media.caption.rendered }}
               />
             )}
           </figure>
         )}
 
-        {/* --- 5. CONTENT --- */}
-        <article
-            className="prose article-content max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content.rendered }}
-        />
+        {/* Image-only posts (Grafx, photo essays) legitimately have no body. */}
+        {body.trim() && <article className="article-content" dangerouslySetInnerHTML={{ __html: body }} />}
 
-
-        {/* --- END MARKER --- */}
-        <div className="mt-16 pt-8 border-t border-gray-100">
-          <p className="text-[10px] font-sans font-black uppercase tracking-widest text-gray-400 mb-4 text-center">
+        <div className="mt-16 pt-8 border-t border-line-soft">
+          <p className="text-[10px] font-sans font-black uppercase tracking-widest text-subtle mb-4 text-center">
             End of Article
           </p>
           <div className="flex justify-center">
-            <div className="h-1 w-12 bg-brand rounded-full" />
+            <div aria-hidden="true" className="h-1 w-12 bg-brand rounded-full" />
           </div>
         </div>
 
-        {/* --- RELATED POSTS --- */}
-        {relatedPosts.length > 0 && (
-          <section className="mt-24 pt-12 border-t border-gray-100">
-            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">
+        {related?.ok && related.items.length > 0 && (
+          <section aria-labelledby="related-heading" className="mt-24 pt-12 border-t border-line-soft">
+            <h2 id="related-heading" className="text-xs font-black uppercase tracking-[0.2em] text-subtle mb-10">
               More from this section
-            </h3>
+            </h2>
             <div className="grid md:grid-cols-3 gap-10">
-              {relatedPosts.map((related: any) => {
-                const relAuthorName = related._embedded?.author?.[0]?.name || "Staff";
-
-                return (
-                  <article key={related.id} className="group space-y-4">
-                    {/* Thumbnail */}
-                    <a href={`/news/${related.slug}`} className="block relative aspect-[4/3] overflow-hidden rounded-sm bg-gray-100 shadow-sm">
-                      {related._embedded?.["wp:featuredmedia"] && (
-                        <Image
-                          src={related._embedded["wp:featuredmedia"][0].source_url}
-                          alt=""
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      )}
-                    </a>
-
-                    {/* Content */}
-                    <div className="space-y-2">
-                      <a href={`/news/${related.slug}`}>
-                        <h4
-                          className="font-serif font-bold text-lg leading-snug group-hover:text-brand transition-colors line-clamp-3"
-                          dangerouslySetInnerHTML={{ __html: related.title.rendered }}
-                        />
-                      </a>
-
-                      <div 
-                        className="text-s text-gray-500 line-clamp-2 font-light leading-snug mt-2"
-                        dangerouslySetInnerHTML={{ __html: related.excerpt.rendered }}
-                      />
-
-                      <div className="pt-2 flex flex-col gap-0.5">
-                        <p className="text-[9px] font-bold uppercase tracking-tighter text-gray-900">
-                          / {relAuthorName}
-                        </p>
-                        <p className="text-[9px] font-medium uppercase tracking-tighter text-gray-400">
-                          {new Date(related.date).toLocaleDateString('en-US', {
-                            month: 'long',
-                            day: 'numeric',
-                            year: 'numeric'
-                          })}
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+              {related.items.map((p: WPPost) => (
+                <RelatedCard key={p.id} post={p} />
+              ))}
             </div>
           </section>
         )}
@@ -344,28 +230,36 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   );
 }
 
-function ShareButton({ platform, url }: { platform: string; url: string }) {
-  const icons: Record<string, React.ReactElement> = {
-    facebook: (
-      <svg fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
-        <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
-      </svg>
-    ),
-    twitter: (
-      <svg fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  };
+type SharePlatform = "facebook" | "x";
 
+const SHARE_LABELS: Record<SharePlatform, string> = {
+  facebook: "Share on Facebook",
+  x: "Share on X",
+};
+
+const SHARE_ICONS: Record<SharePlatform, ReactElement> = {
+  facebook: (
+    <svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
+      <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+    </svg>
+  ),
+  x: (
+    <svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  ),
+};
+
+function ShareButton({ platform, url }: { platform: SharePlatform; url: string }) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand transition-all duration-300"
+      aria-label={`${SHARE_LABELS[platform]} (opens in a new tab)`}
+      className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-subtle hover:text-brand hover:border-brand transition-[color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
     >
-      {icons[platform]}
+      {SHARE_ICONS[platform]}
     </a>
   );
 }
