@@ -1,198 +1,98 @@
 import type { Metadata } from "next";
-import Pagination from "@/components/Pagination";
-import Image from "next/image";
+import { notFound } from "next/navigation";
+import Pagination, { parsePage } from "@/components/Pagination";
+import { PostListItem } from "@/components/ui/ListCards";
+import { EmptyState, LoadError, TextLink } from "@/components/ui/primitives";
+import { getAuthor, getPostsByAuthor } from "@/lib/api";
+import type { WPAuthor, WPPost } from "@/lib/types";
+import { postCategory, toPlainText } from "@/lib/format";
 
-// --- TYPES ---
-interface Author {
-  id: number;
-  name: string;
-  slug: string;
-  description?: string;
-}
-
-interface Post {
-  id: number;
-  slug: string;
-  date: string;
-  categories: number[];
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  _embedded?: {
-    "wp:featuredmedia"?: Array<{ source_url: string }>;
-    "wp:term"?: Array<Array<{ name: string }>>;
-  };
-}
-
-// --- API HELPERS ---
-async function getAuthor(slug: string) {
-  const baseUrl = process.env.NEXT_PUBLIC_WP_URL;
-
-  const res = await fetch(
-    `${baseUrl}/wp-json/wp/v2/users?slug=${slug}`,
-    { next: { revalidate: 3600 } } // Authors change rarely, cache longer
-  );
-
-  if (!res.ok) return null;
-  const data = await res.json();
-  return data[0] || null;
-}
-
-async function getAuthorPosts(authorId: number, page: number) {
-  const baseUrl = process.env.NEXT_PUBLIC_WP_URL;
-
-  // Fetching 6 posts per page
-  const res = await fetch(
-    `${baseUrl}/wp-json/wp/v2/posts?author=${authorId}&_embed&per_page=6&page=${page}`,
-    { next: { revalidate: 60 } }
-  );
-
-  if (!res.ok) return { posts: [], totalPages: 0 };
-  
-  const posts = await res.json();
-  const totalPages = Number(res.headers.get("X-WP-TotalPages")) || 1;
-  
-  return { posts, totalPages };
-}
-
-// --- METADATA ---
-export async function generateMetadata(
-  { params }: { params: Promise<{ slug: string }> }
-): Promise<Metadata> {
-  const { slug } = await params;
-  const author = await getAuthor(slug);
-  if (!author) return { title: "Author Not Found | Mkule" };
-
-  return {
-    title: `${author.name} | The Manila Collegian`,
-    description: author.description || `Articles written by ${author.name}`,
-  };
-}
-
-// --- MAIN COMPONENT ---
-export default async function AuthorPage({
-  params,
-  searchParams,
-}: {
+type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
-}) {
+  searchParams: Promise<{ page?: string | string[] }>;
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const sParams = await searchParams;
-  const currentPage = Number(sParams?.page) || 1;
+  const res = await getAuthor(slug);
+  if (!res.ok) return {};
+  if (!res.data) return { title: "Author not found" };
 
-  const author: Author | null = await getAuthor(slug);
+  const name = toPlainText(res.data.name);
+  return {
+    title: name,
+    description: toPlainText(res.data.description) || `Articles written by ${name} for The Manila Collegian.`,
+  };
+}
 
-  if (!author) {
+export default async function AuthorPage({ params, searchParams }: Props) {
+  const { slug } = await params;
+  const page = parsePage((await searchParams).page);
+  const basePath = `/author/${slug}`;
+
+  const res = await getAuthor(slug);
+  if (!res.ok) {
     return (
-      <div className="p-20 text-center font-serif italic text-gray-500">
-        Author profile not found.
-      </div>
+      <main className="max-w-5xl mx-auto px-6 py-16">
+        <LoadError what="author profile" />
+      </main>
     );
   }
+  if (!res.data) notFound();
 
-  const { posts, totalPages } = await getAuthorPosts(author.id, currentPage);
+  const author: WPAuthor = res.data;
+  const name = toPlainText(author.name);
+  const description = toPlainText(author.description);
+
+  const posts = await getPostsByAuthor(author.id, page);
+  // WordPress answers an out-of-range page with an error; tell that apart from a real outage.
+  if (!posts.ok && page > 1) {
+    const first = await getPostsByAuthor(author.id, 1);
+    if (first.ok) notFound();
+  }
 
   return (
     <main className="max-w-5xl mx-auto px-6 py-16">
-      
-      {/* --- MINIMALIST HEADER --- */}
-      <header className="mb-16 border-b border-gray-200 pb-6">
+      <header className="mb-16 border-b border-line pb-6">
         <div className="flex flex-col gap-1">
           <p className="text-[10px] font-sans font-black uppercase tracking-[0.3em] text-brand">
-            Staff Writer
+            {author.slug === "editorial-board" ? "Unsigned editorials" : "Staff Writer"}
           </p>
-          {/* Reduced size from 8xl to 5xl */}
-          <h1 className="text-4xl md:text-5xl font-serif font-black uppercase leading-tight tracking-tight">
-            {author.name}
+          <h1 className="text-4xl md:text-5xl font-serif font-black uppercase leading-tight tracking-tight break-words [overflow-wrap:anywhere] [text-wrap:balance]">
+            {name}
           </h1>
-          {author.description && (
-            <div 
-              className="mt-4 text-gray-500 max-w-xl font-light leading-relaxed prose prose-sm italic text-sm"
-              dangerouslySetInnerHTML={{ __html: author.description }}
-            />
+          {description && (
+            <p className="mt-4 text-muted max-w-xl font-light leading-relaxed italic text-sm break-words">
+              {description}
+            </p>
           )}
         </div>
       </header>
 
-      {/* --- ARTICLE LIST --- */}
       <div className="space-y-12">
-        {posts.length > 0 ? (
-          <>
-            {posts.map((post: Post) => {
-              const categoryName = post._embedded?.["wp:term"]?.[0]?.[0]?.name || "News";
-
-              return (
-                <article key={post.id} className="group grid md:grid-cols-12 gap-8 pb-12 border-b border-gray-100 last:border-0">
-                  
-                  <div className="md:col-span-4">
-                    <a href={`/news/${post.slug}`} className="block relative overflow-hidden rounded-sm bg-gray-100 aspect-[4/3] shadow-sm">
-                      {post._embedded?.["wp:featuredmedia"] ? (
-                        <Image
-                          src={post._embedded["wp:featuredmedia"][0].source_url}
-                          alt=""
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-300 font-serif italic text-xs">
-                          Mkule
-                        </div>
-                      )}
-                    </a>
-                  </div>
-
-                  <div className="md:col-span-8 space-y-3">
-                    <p className="text-[10px] font-sans font-black uppercase tracking-widest text-brand">
-                      {categoryName}
-                    </p>
-                    
-                    <a href={`/news/${post.slug}`}>
-                      <h2
-                        className="text-2xl md:text-3xl font-serif font-bold leading-tight group-hover:text-brand transition-colors"
-                        dangerouslySetInnerHTML={{ __html: post.title.rendered }}
-                      />
-                    </a>
-                    
-                    <div
-                      className="text-sm text-gray-500 line-clamp-2 font-light leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: post.excerpt.rendered }}
-                    />
-                    
-                    <div className="pt-2 flex flex-col gap-1">
-                        <p className="text-[10px] font-bold uppercase tracking-tighter text-gray-900">
-                          / {author.name}
-                        </p>
-                        <p className="text-[10px] font-medium uppercase tracking-tighter text-gray-400">
-                          {new Date(post.date).toLocaleDateString('en-US', {
-                            month: 'long',
-                            day: 'numeric',
-                            year: 'numeric'
-                          })}
-                        </p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Pagination call */}
-            {totalPages > 1 && (
-              <Pagination 
-                currentPage={currentPage}
-                totalPages={totalPages}
-                // Ensure the path is absolute and correctly formatted
-                basePath={`/author/${slug}`} 
-              />
-            )}
-          </>
+        {!posts.ok ? (
+          <LoadError />
+        ) : posts.items.length === 0 ? (
+          page > 1 ? (
+            <EmptyState title="No more stories on this page." action={<TextLink href={basePath}>Back to Page 1</TextLink>} />
+          ) : (
+            <EmptyState title={`${name} hasn't published any stories yet.`} />
+          )
         ) : (
-          <div className="py-20 text-center font-serif italic text-gray-400">
-            No articles found.
-          </div>
+          <>
+            {posts.items.map((post: WPPost) => (
+              <PostListItem
+                key={post.id}
+                post={post}
+                eyebrow={toPlainText(postCategory(post))}
+                variant="author"
+                showAuthorLink={false}
+              />
+            ))}
+            <Pagination currentPage={page} totalPages={posts.totalPages} basePath={basePath} />
+          </>
         )}
       </div>
-      
     </main>
   );
 }

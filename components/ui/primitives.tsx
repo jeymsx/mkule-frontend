@@ -94,7 +94,7 @@ export function EmptyState({
       role={tone === "error" ? "alert" : undefined}
       className={`py-20 px-6 text-center border border-dashed border-line rounded-lg space-y-4 ${className}`}
     >
-      <p className="font-serif italic text-xl text-subtle">{title}</p>
+      <p className="font-serif italic text-xl text-subtle [overflow-wrap:anywhere]">{title}</p>
       {children && <div className="text-sm text-muted max-w-md mx-auto leading-relaxed">{children}</div>}
       {action}
     </div>

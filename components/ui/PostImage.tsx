@@ -25,7 +25,7 @@ export default function PostImage({ src, alt, sizes, priority, className = "", i
   const showImage = src && !failed;
 
   return (
-    <div className={`relative overflow-hidden bg-wash-strong ${className}`}>
+    <span className={`relative block overflow-hidden bg-wash-strong ${className}`}>
       {showImage ? (
         <Image
           src={src}
@@ -37,10 +37,10 @@ export default function PostImage({ src, alt, sizes, priority, className = "", i
           className={`object-cover ${imgClassName}`}
         />
       ) : (
-        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+        <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
           <Image src="/logomark.png" alt="" width={48} height={48} className="w-1/5 max-w-12 h-auto opacity-15 grayscale" />
-        </div>
+        </span>
       )}
-    </div>
+    </span>
   );
 }
