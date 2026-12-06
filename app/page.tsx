@@ -15,11 +15,11 @@ import {
   Rule,
   SectionTag,
 } from "@/components/ui/primitives";
-import { postAuthorName, postCategory, postHref, postImage, SECTIONS, toPlainText } from "@/lib/format";
+import { postAuthorName, postCategory, postHref, postImage, SECTIONS, toPlainText, toExcerpt } from "@/lib/format";
 import type { WPPost } from "@/lib/types";
 
 function FeatureCard({ post }: { post: WPPost }) {
-  const excerpt = toPlainText(post.excerpt.rendered);
+  const excerpt = toExcerpt(post.excerpt.rendered);
   return (
     <article className="group min-w-0 space-y-3">
       <Link href={postHref(post)} tabIndex={-1} aria-hidden="true" className="block">
@@ -61,7 +61,7 @@ export default async function Home() {
   const featured = posts[0];
   const subFeatures = posts.slice(7, 10);
   const sidebar = posts.slice(1, 10);
-  const featuredExcerpt = featured ? toPlainText(featured.excerpt.rendered) : "";
+  const featuredExcerpt = featured ? toExcerpt(featured.excerpt.rendered) : "";
 
   const [news, features, culture, opinion, editorial, grafx] = SECTIONS.map((title, i) => ({
     title,

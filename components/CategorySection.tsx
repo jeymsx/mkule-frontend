@@ -2,7 +2,7 @@ import Link from "next/link";
 import PostImage from "@/components/ui/PostImage";
 import { PostMeta } from "@/components/ui/primitives";
 import { CompactCard, SectionHeading, SideListCard } from "@/components/ui/HomeCards";
-import { postAuthorName, postHref, postImage, toPlainText } from "@/lib/format";
+import { postAuthorName, postHref, postImage, toExcerpt } from "@/lib/format";
 import type { WPPost } from "@/lib/types";
 
 interface CategorySectionProps {
@@ -28,7 +28,7 @@ export default function CategorySection({
   // Editorial (60%) beside Opinion (40%) on desktop; stacked grids on mobile.
   if (layout === "editorial") {
     const featured = posts[0];
-    const excerpt = featured ? toPlainText(featured.excerpt.rendered) : "";
+    const excerpt = featured ? toExcerpt(featured.excerpt.rendered) : "";
     return (
       <section className="py-2">
         <div className="lg:hidden space-y-8">

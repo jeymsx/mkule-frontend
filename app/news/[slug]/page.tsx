@@ -26,6 +26,7 @@ import {
   postHref,
   postImage,
   readingTime,
+  toExcerpt,
   toPlainText,
 } from "@/lib/format";
 
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const post = res.data;
   const title = toPlainText(post.title.rendered);
-  const description = toPlainText(post.excerpt.rendered).slice(0, 160);
+  const description = toExcerpt(post.excerpt.rendered).slice(0, 160);
   const img = postImage(post)?.source_url;
 
   return {
@@ -107,7 +108,7 @@ export default async function Article({ params }: Props) {
       name: "The Manila Collegian",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-header.png` },
     },
-    description: toPlainText(post.excerpt.rendered).slice(0, 160),
+    description: toExcerpt(post.excerpt.rendered).slice(0, 160),
     url: articleUrl,
     mainEntityOfPage: articleUrl,
   };

@@ -14,7 +14,21 @@ export const formatLongDate = (iso: string) =>
 export const formatTime = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: TZ });
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  hellip: "…",
+  mdash: "—",
+  ndash: "–",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+};
 
 /** Strip tags and decode HTML entities, for <title>, alt text, meta descriptions and JSON-LD. */
 export function toPlainText(html: string | undefined): string {
@@ -26,6 +40,11 @@ export function toPlainText(html: string | undefined): string {
     .replace(/&([a-z]+);/gi, (m, name) => ENTITIES[name.toLowerCase()] ?? m)
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** Plain-text excerpt. WordPress ends cut excerpts with " [&hellip;]"; show a plain ellipsis instead. */
+export function toExcerpt(html: string | undefined): string {
+  return toPlainText(html).replace(/\s*\[…\]$/, "…");
 }
 
 export function readingTime(html: string | undefined): number {

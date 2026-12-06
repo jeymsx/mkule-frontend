@@ -2,7 +2,7 @@ import Link from "next/link";
 import PostImage from "@/components/ui/PostImage";
 import { Eyebrow, PostMeta } from "@/components/ui/primitives";
 import type { WPPost } from "@/lib/types";
-import { formatLongDate, postAuthor, postAuthorName, postHref, postImage, toPlainText } from "@/lib/format";
+import { formatLongDate, postAuthor, postAuthorName, postHref, postImage, toPlainText, toExcerpt } from "@/lib/format";
 
 const HEADLINE_WRAP = "break-words [overflow-wrap:anywhere]";
 
@@ -60,7 +60,7 @@ export function PostListItem({
 }) {
   const v = VARIANTS[variant];
   const href = postHref(post);
-  const excerpt = toPlainText(post.excerpt.rendered);
+  const excerpt = toExcerpt(post.excerpt.rendered);
   const authorSlug = postAuthor(post)?.slug;
 
   return (
@@ -111,7 +111,7 @@ export function PostListItem({
 /** Small card for "More from this section" under an article. */
 export function RelatedCard({ post }: { post: WPPost }) {
   const href = postHref(post);
-  const excerpt = toPlainText(post.excerpt.rendered);
+  const excerpt = toExcerpt(post.excerpt.rendered);
 
   return (
     <article className="group min-w-0 space-y-4">

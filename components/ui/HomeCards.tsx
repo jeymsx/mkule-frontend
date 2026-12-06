@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PostImage from "./PostImage";
 import { ArrowLink, Eyebrow, PostMeta, SectionTag } from "./primitives";
-import { postAuthorName, postCategory, postHref, postImage, sectionHref, toPlainText } from "@/lib/format";
+import { postAuthorName, postCategory, postHref, postImage, sectionHref, toPlainText, toExcerpt } from "@/lib/format";
 import type { WPPost } from "@/lib/types";
 
 /** Section tag with a "View All" link to that section's page. */
@@ -22,7 +22,7 @@ export function CompactCard({
   post: WPPost;
   sizes?: string;
 }) {
-  const excerpt = toPlainText(post.excerpt.rendered);
+  const excerpt = toExcerpt(post.excerpt.rendered);
   return (
     <Link href={postHref(post)} className="group block min-w-0 space-y-4">
       <PostImage
