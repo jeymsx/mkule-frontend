@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ui/ContactForm";
 import { Kicker, PageContainer } from "@/components/ui/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: "Get in touch with the editors of The Manila Collegian, the official student publication of UP Manila.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

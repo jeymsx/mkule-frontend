@@ -6,6 +6,7 @@ import { EmptyState, Kicker, LoadError, PageContainer, TextLink } from "@/compon
 import { getAuthor, getPostsByAuthor } from "@/lib/api";
 import type { WPAuthor, WPPost } from "@/lib/types";
 import { postCategory, toPlainText } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -19,10 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!res.data) return { title: "Author not found" };
 
   const name = toPlainText(res.data.name);
-  return {
+  return pageMetadata({
     title: name,
     description: toPlainText(res.data.description) || `Articles written by ${name} for The Manila Collegian.`,
-  };
+    path: `/author/${slug}`,
+  });
 }
 
 export default async function AuthorPage({ params, searchParams }: Props) {

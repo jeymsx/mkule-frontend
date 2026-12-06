@@ -3,11 +3,13 @@ import IssueCard from "@/components/IssueCard";
 import { EmptyState, LoadError, PageContainer, PageHeader } from "@/components/ui/primitives";
 import { getIssues } from "@/lib/api";
 import { postImage } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Print Issues",
   description: "Browse every print issue of The Manila Collegian.",
-};
+  path: "/issues",
+});
 
 export default async function IssuesPage() {
   const issues = await getIssues();

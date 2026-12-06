@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { PageContainer } from "@/components/ui/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
-  description:
-    "The Manila Collegian is the official student publication of the University of the Philippines Manila.",
-};
+  description: "The Manila Collegian is the official student publication of the University of the Philippines Manila.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

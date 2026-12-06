@@ -10,6 +10,7 @@ import Analytics from "@/components/Analytics";
 import { getLatestIssuePdf } from "@/lib/api";
 import { SITE_URL, toDriveView } from "@/lib/format";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
@@ -28,7 +29,10 @@ export const metadata: Metadata = {
     default: "The Manila Collegian",
     template: "%s | The Manila Collegian",
   },
-  description: "Official Student Publication of the University of the Philippines Manila.",
+  description: SITE_DESCRIPTION,
+  // Defaults for pages without their own; each page sets its canonical URL via pageMetadata().
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_PH", images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
 };
 
 export const viewport: Viewport = {
@@ -46,6 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en" className={`${merriweather.variable} ${libreFranklin.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
       </head>
       <body className="antialiased">
         <Header latestIssueUrl={latestIssuePdf ? toDriveView(latestIssuePdf) : undefined} />

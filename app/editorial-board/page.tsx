@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Kicker, PageContainer, Rule } from "@/components/ui/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Editorial Board",
   description: "The editors of The Manila Collegian for Academic Year 2025–2026.",
-};
+  path: "/editorial-board",
+});
 
 type Member = { role: string; name: string; course?: string };
 

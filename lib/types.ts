@@ -38,6 +38,10 @@ export interface WPPost {
   content?: Rendered;
   acf?: {
     kicker?: string;
+    /** One-sentence summary shown under the headline (the "dek"). */
+    dek?: string;
+    /** BCP 47 language of the article when it isn't English, e.g. "fil". */
+    lang?: string;
     pdf_link?: string;
   };
   _embedded?: {

@@ -7,6 +7,7 @@ import { EmptyState, Kicker, LoadError, PageContainer, PageHeader, TextLink } fr
 import { getCategory, getLatestPosts, getPostsByCategory } from "@/lib/api";
 import type { WPPost } from "@/lib/types";
 import { postHref, toPlainText } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 
 const PER_PAGE = 6;
 
@@ -19,7 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const res = await getCategory(slug);
   const name = res.ok && res.data ? toPlainText(res.data.name) : undefined;
-  return name ? { title: name, description: `Latest ${name} stories from The Manila Collegian.` } : {};
+  return name
+    ? pageMetadata({ title: name, description: `Latest ${name} stories from The Manila Collegian.`, path: `/category/${slug}` })
+    : {};
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
