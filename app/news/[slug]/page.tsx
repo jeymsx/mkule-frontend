@@ -122,7 +122,7 @@ export default async function Article({ params }: Props) {
           <div className="ml-auto flex flex-col items-end min-w-0 text-right">
             <time
               dateTime={post.date}
-              className="text-xs font-sans font-bold uppercase tracking-widest text-subtle"
+              className="text-xs font-sans font-bold uppercase tracking-widest text-muted"
             >
               {formatLongDate(post.date)} • {formatTime(post.date)} PHT
             </time>
@@ -154,7 +154,7 @@ export default async function Article({ params }: Props) {
               {initial}
             </div>
             <div className="flex flex-col justify-center min-w-0">
-              <p className="text-xs font-sans font-black uppercase tracking-widest text-subtle leading-none mb-1">
+              <p className="text-xs font-sans font-black uppercase tracking-widest text-muted leading-none mb-1">
                 Written By
               </p>
               {authorSlug ? (
@@ -173,7 +173,7 @@ export default async function Article({ params }: Props) {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:block text-xs font-sans font-black uppercase tracking-widest text-subtle">
+            <span className="hidden sm:block text-xs font-sans font-black uppercase tracking-widest text-muted">
               Share
             </span>
             <div className="flex gap-2">
@@ -205,7 +205,7 @@ export default async function Article({ params }: Props) {
         {body.trim() && <article className="article-content" dangerouslySetInnerHTML={{ __html: body }} />}
 
         <div className="mt-16 pt-8 border-t border-line-soft">
-          <p className="text-xs font-sans font-black uppercase tracking-widest text-subtle mb-4 text-center">
+          <p className="text-xs font-sans font-black uppercase tracking-widest text-muted mb-4 text-center">
             End of Article
           </p>
           <div className="flex justify-center">
@@ -215,7 +215,7 @@ export default async function Article({ params }: Props) {
 
         {related?.ok && related.items.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-24 pt-12 border-t border-line-soft">
-            <h2 id="related-heading" className="text-xs font-black uppercase tracking-widest text-subtle mb-10">
+            <h2 id="related-heading" className="text-xs font-black uppercase tracking-widest text-muted mb-10">
               More from this section
             </h2>
             <div className="grid md:grid-cols-3 gap-10">
@@ -257,7 +257,7 @@ function ShareButton({ platform, url }: { platform: SharePlatform; url: string }
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${SHARE_LABELS[platform]} (opens in a new tab)`}
-      className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-subtle hover:text-brand hover:border-brand transition-[color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
+      className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-muted hover:text-brand hover:border-brand transition-[color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
     >
       {SHARE_ICONS[platform]}
     </a>

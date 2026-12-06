@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <div className="flex flex-wrap items-center gap-4 min-w-0">
               <SectionTag as="span">Search</SectionTag>
               <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
-                <span className="text-xs font-sans font-bold uppercase tracking-widest text-subtle">Results for</span>
+                <span className="text-xs font-sans font-bold uppercase tracking-widest text-muted">Results for</span>
                 <h1 className="text-lg font-serif font-bold italic text-ink-soft leading-snug min-w-0 break-words [overflow-wrap:anywhere]">
                   &ldquo;{query}&rdquo;
                 </h1>

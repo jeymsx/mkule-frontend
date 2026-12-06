@@ -37,7 +37,7 @@ export default function IssueCard({ title, cover, pdfLink }: Props) {
       <div className="min-w-0">
         {coverBox}
         <p className="mt-4 text-sm font-serif font-bold text-ink-soft line-clamp-2 [overflow-wrap:anywhere]">{name}</p>
-        <p className="text-xs uppercase tracking-widest text-subtle mt-1 font-bold">PDF unavailable</p>
+        <p className="text-xs uppercase tracking-widest text-muted mt-1 font-bold">PDF unavailable</p>
       </div>
     );
   }
@@ -110,7 +110,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
         <span className="mt-4 block text-sm font-serif font-bold text-ink-soft group-hover:text-brand transition-colors duration-300 ease-out line-clamp-2 [overflow-wrap:anywhere]">
           {name}
         </span>
-        <span className="mt-1 block text-xs uppercase tracking-widest text-subtle font-bold">
+        <span className="mt-1 block text-xs uppercase tracking-widest text-muted font-bold">
           Read Issue <span aria-hidden="true">→</span>
         </span>
       </button>
@@ -145,7 +145,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
             >
               Reading: <span className="text-ink">{name}</span>
             </p>
-            <p aria-hidden="true" className="sm:hidden text-xs text-subtle font-bold uppercase tracking-widest">
+            <p aria-hidden="true" className="sm:hidden text-xs text-muted font-bold uppercase tracking-widest">
               Swipe down to close
             </p>
 
@@ -184,7 +184,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
           <div className="relative flex-1 w-full mt-14 bg-wash-strong">
             {!loaded && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-                <p className="font-serif italic text-subtle">Loading issue…</p>
+                <p className="font-serif italic text-muted">Loading issue…</p>
                 <a
                   href={viewUrl}
                   target="_blank"

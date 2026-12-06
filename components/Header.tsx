@@ -217,7 +217,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                   aria-expanded={searchOpen}
                   aria-controls="desktop-search"
                   onClick={() => openSearch(desktopInputRef)}
-                  className={`text-subtle hover:text-brand p-2 transition-[opacity,transform,visibility,color] duration-200 ease-out ${
+                  className={`text-muted hover:text-brand p-2 transition-[opacity,transform,visibility,color] duration-200 ease-out ${
                     searchOpen ? "invisible opacity-0 scale-95" : "visible opacity-100 scale-100"
                   }`}
                 >
@@ -252,7 +252,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                       }}
                       readOnly={isPending}
                       aria-busy={isPending}
-                      className="w-full bg-transparent border-b border-line focus:border-brand text-xs font-sans font-bold uppercase tracking-widest py-1 pl-0 pr-6 text-ink-soft placeholder:text-faint transition-colors"
+                      className="w-full bg-transparent border-b border-line focus:border-brand text-xs font-sans font-bold uppercase tracking-widest py-1 pl-0 pr-6 text-ink-soft placeholder:text-muted transition-colors"
                     />
                   </form>
                 </div>
@@ -265,7 +265,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                 aria-expanded={searchOpen}
                 aria-controls="mobile-search"
                 onClick={() => (searchOpen ? setSearchOpen(false) : openSearch(mobileInputRef))}
-                className="md:hidden text-subtle hover:text-brand -m-2 p-2 transition-colors relative z-10"
+                className="md:hidden text-muted hover:text-brand -m-2 p-2 transition-colors relative z-10"
               >
                 {searchOpen ? (
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

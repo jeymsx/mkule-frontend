@@ -33,7 +33,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         </button>
         <TextLink href="/">Return to Homepage</TextLink>
       </div>
-      {error.digest && <p className="mt-10 text-xs font-mono text-subtle">Reference: {error.digest}</p>}
+      {error.digest && <p className="mt-10 text-xs font-mono text-muted">Reference: {error.digest}</p>}
     </main>
   );
 }

@@ -32,7 +32,7 @@ export default function NotFound() {
             href={sectionHref(name)}
             className="group p-4 border border-line-soft rounded-xl hover:border-brand hover:bg-wash transition-colors duration-200"
           >
-            <p className="text-xs font-sans font-black uppercase tracking-widest text-subtle group-hover:text-brand transition-colors duration-200">
+            <p className="text-xs font-sans font-black uppercase tracking-widest text-muted group-hover:text-brand transition-colors duration-200">
               Go to
             </p>
             <p className="font-serif font-bold text-lg text-ink-soft">{name}</p>

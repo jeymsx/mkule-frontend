@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendEmailAction } from "@/lib/actions";
 
-const labelClass = "text-xs font-sans font-black uppercase tracking-widest text-subtle";
+const labelClass = "text-xs font-sans font-black uppercase tracking-widest text-muted";
 const fieldClass = "w-full border-b border-line bg-transparent focus:border-brand transition-colors";
 
 export default function ContactForm() {
@@ -76,7 +76,7 @@ export default function ContactForm() {
           required
           maxLength={200}
           placeholder="What is this regarding?"
-          className={`${fieldClass} py-4 text-xl font-sans placeholder:text-ghost`}
+          className={`${fieldClass} py-4 text-xl font-sans placeholder:text-muted`}
         />
       </div>
 
@@ -91,7 +91,7 @@ export default function ContactForm() {
           rows={5}
           maxLength={5000}
           placeholder="Write your message here..."
-          className={`${fieldClass} py-4 text-xl font-sans resize-none placeholder:text-ghost`}
+          className={`${fieldClass} py-4 text-xl font-sans resize-none placeholder:text-muted`}
         />
       </div>
 

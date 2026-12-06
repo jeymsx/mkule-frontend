@@ -51,7 +51,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 /** "/ Author  Feb 12, 2026" byline under cards. */
 export function PostMeta({ author, date, className = "" }: { author?: string; date: string; className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-1.5 text-xs font-bold uppercase tracking-widest text-subtle ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-1.5 text-xs font-bold uppercase tracking-widest text-muted ${className}`}>
       <span className="text-ink-2 italic min-w-0 break-words">/ {author || "Staff"}</span>
       <time dateTime={date} className="whitespace-nowrap">
         {formatShortDate(date)}
@@ -65,7 +65,7 @@ export function ArrowLink({ href, children, className = "" }: { href: string; ch
   return (
     <Link
       href={href}
-      className={`group/arrow inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-subtle hover:text-brand transition-colors ${className}`}
+      className={`group/arrow inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-muted hover:text-brand transition-colors ${className}`}
     >
       {children}
       <span aria-hidden="true" className="transition-transform duration-200 group-hover/arrow:translate-x-1">
@@ -94,7 +94,7 @@ export function EmptyState({
       role={tone === "error" ? "alert" : undefined}
       className={`py-20 px-6 text-center border border-dashed border-line rounded-lg space-y-4 ${className}`}
     >
-      <p className="font-serif italic text-xl text-subtle [overflow-wrap:anywhere]">{title}</p>
+      <p className="font-serif italic text-xl text-muted [overflow-wrap:anywhere]">{title}</p>
       {children && <div className="text-sm text-muted max-w-md mx-auto leading-relaxed">{children}</div>}
       {action}
     </div>

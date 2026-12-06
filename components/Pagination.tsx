@@ -51,7 +51,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
 
   return (
     <nav aria-label="Pagination" className={`flex flex-col items-center gap-8 border-t border-line-soft ${className}`}>
-      <span className="text-xs font-sans font-black uppercase tracking-widest text-subtle">
+      <span className="text-xs font-sans font-black uppercase tracking-widest text-muted">
         Page {currentPage} of {totalPages}
       </span>
 
@@ -77,7 +77,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
         <div className="flex items-center">
           {getPages(currentPage, totalPages).map((item, i) =>
             item === "gap" ? (
-              <span key={`gap-${i}`} aria-hidden="true" className="hidden sm:block w-6 text-center text-subtle">
+              <span key={`gap-${i}`} aria-hidden="true" className="hidden sm:block w-6 text-center text-muted">
                 …
               </span>
             ) : item === currentPage ? (
@@ -93,7 +93,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
               <Link
                 key={item}
                 href={getPageLink(item)}
-                className={`${NUMBER} ${visibility(item)} text-subtle hover:text-ink transition-[color,transform] duration-200 ease-out active:scale-[0.97]`}
+                className={`${NUMBER} ${visibility(item)} text-muted hover:text-ink transition-[color,transform] duration-200 ease-out active:scale-[0.97]`}
               >
                 <span className="sr-only">Page {item}</span>
                 <span aria-hidden="true">{String(item).padStart(2, "0")}</span>

@@ -65,7 +65,7 @@ export default function Footer() {
 
             <nav
               aria-label="About the Collegian"
-              className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-xs font-sans font-bold uppercase tracking-widest text-subtle mb-8 border-t border-line pt-4 w-full md:w-auto"
+              className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-xs font-sans font-bold uppercase tracking-widest text-muted mb-8 border-t border-line pt-4 w-full md:w-auto"
             >
               <Link href="/about" className="hover:text-brand transition-colors">About Us</Link>
               <Link href="/editorial-board" className="hover:text-brand transition-colors">Editorial Board</Link>
@@ -79,7 +79,7 @@ export default function Footer() {
               <SocialIcon platform="tiktok" href="https://tiktok.com/@themanilacollegian" />
             </div>
 
-            <p className="text-xs font-sans font-bold uppercase tracking-widest text-subtle">
+            <p className="text-xs font-sans font-bold uppercase tracking-widest text-muted">
               © {currentYear} Mkule. All Rights Reserved.
             </p>
           </div>
@@ -128,7 +128,7 @@ function SocialIcon({ href, platform }: { href: string; platform: Platform }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${LABELS[platform]} (opens in new tab)`}
-      className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-subtle hover:text-brand hover:border-brand transition-colors duration-200"
+      className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted hover:text-brand hover:border-brand transition-colors duration-200"
     >
       {ICONS[platform]}
     </a>

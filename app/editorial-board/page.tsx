@@ -57,7 +57,7 @@ export default function EditorialBoardPage() {
 function SectionHeader({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-4 mb-10">
-      <h2 className="text-xs font-sans font-black uppercase tracking-widest text-subtle whitespace-nowrap">{title}</h2>
+      <h2 className="text-xs font-sans font-black uppercase tracking-widest text-muted whitespace-nowrap">{title}</h2>
       <Rule className="bg-line-soft" />
     </div>
   );
@@ -68,7 +68,7 @@ function BoardMember({ role, name, course }: Member) {
     <div className="min-w-0">
       <p className="text-xs font-sans font-black uppercase tracking-widest text-brand mb-1">{role}</p>
       <p className="text-2xl font-serif font-bold leading-tight break-words">{name}</p>
-      {course && <p className="text-xs font-sans font-bold uppercase tracking-widest text-subtle mt-1">{course}</p>}
+      {course && <p className="text-xs font-sans font-bold uppercase tracking-widest text-muted mt-1">{course}</p>}
     </div>
   );
 }

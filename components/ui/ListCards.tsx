@@ -82,7 +82,7 @@ export function PostListItem({
   const date = (
     <time
       dateTime={post.date}
-      className={`text-xs uppercase tracking-widest text-subtle ${
+      className={`text-xs uppercase tracking-widest text-muted ${
         variant === "search" ? "font-sans font-bold whitespace-nowrap" : "font-normal"
       }`}
     >
@@ -156,7 +156,7 @@ export function RelatedCard({ post }: { post: WPPost }) {
           <p className="text-xs font-bold uppercase tracking-widest text-ink-soft break-words [overflow-wrap:anywhere]">
             / {toPlainText(postAuthorName(post))}
           </p>
-          <time dateTime={post.date} className="text-xs font-normal uppercase tracking-widest text-subtle">
+          <time dateTime={post.date} className="text-xs font-normal uppercase tracking-widest text-muted">
             {formatLongDate(post.date)}
           </time>
         </div>
