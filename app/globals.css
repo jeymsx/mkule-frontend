@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Components use these names (bg-paper, text-muted,
- * border-line, ...) instead of raw palette colours. Values match the
- * Tailwind grays the site used before, so nothing shifts visually.
+ * Design tokens. Tailwind's default colours, radii and shadows are reset,
+ * so only the names below exist; anything else compiles to nothing.
+ * Durations, z-index and press scale can't be reset in the theme (Tailwind
+ * accepts any number), so scripts/check-design-tokens.mjs enforces them as
+ * part of `npm run lint`:
+ *   durations  150 colour/opacity · 200 UI movement · 300 image zoom, panels
+ *   z-index    10 inside a component · 40 floating buttons · 50 header ·
+ *              60 reading progress · 70 route loader, skip link
+ *   press      active:scale-[0.97]
  */
 @theme {
+  --color-*: initial;
+
   /* Brand */
   --color-brand: #770000;
   --color-on-brand: #ffffff;
@@ -15,28 +23,28 @@
   --color-wash: oklch(98.5% 0.002 247.839); /* gray-50 */
   --color-wash-strong: oklch(96.7% 0.003 264.542); /* gray-100 */
 
-  /* Text, strongest to faintest */
-  --color-ink: #000000;
-  --color-ink-soft: oklch(21% 0.034 264.665); /* gray-900 */
-  --color-ink-body: #1f2937; /* article body copy */
-  --color-ink-2: oklch(37.3% 0.034 259.733); /* gray-700 */
-  --color-ink-3: oklch(44.6% 0.03 256.802); /* gray-600 */
-  --color-muted: oklch(55.1% 0.027 264.364); /* gray-500 */
+  /* Text, strongest to faintest. Every text colour passes AA on paper and wash. */
+  --color-ink: #000000; /* headlines */
+  --color-ink-soft: oklch(21% 0.034 264.665); /* gray-900, card headlines, UI text */
+  --color-ink-body: #1f2937; /* gray-800, body copy */
+  --color-muted: oklch(55.1% 0.027 264.364); /* gray-500, secondary text, labels */
+  /* Decoration only (disabled fills, dots, tracks); not for text. */
   --color-subtle: oklch(70.7% 0.022 261.325); /* gray-400 */
-  --color-faint: oklch(87.2% 0.01 258.338); /* gray-300 */
-  --color-ghost: oklch(92.8% 0.006 264.531); /* gray-200 */
 
   /* Rules and borders */
-  --color-line-faint: oklch(98.5% 0.002 247.839); /* gray-50 */
-  --color-line-soft: oklch(96.7% 0.003 264.542); /* gray-100 */
-  --color-line: oklch(92.8% 0.006 264.531); /* gray-200 */
-  --color-line-strong: oklch(87.2% 0.01 258.338); /* gray-300 */
+  --color-line-soft: oklch(96.7% 0.003 264.542); /* gray-100, dividers */
+  --color-line: oklch(92.8% 0.006 264.531); /* gray-200, borders */
 
-  /* Elevation */
-  --shadow-header: 0 25px 50px -12px rgb(0 0 0 / 0.08);
-  --shadow-header-rest: 0 15px 35px -10px rgb(0 0 0 / 0.03);
+  /* Radii: tags, inputs and small thumbnails · cards, images, panels. Pills use rounded-full. */
+  --radius-*: initial;
+  --radius-sm: 0.25rem;
+  --radius-card: 0.75rem;
+
+  /* Elevation: resting cards · floating controls and scrolled header · dialogs */
+  --shadow-*: initial;
+  --shadow-raised: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
   --shadow-float: 0 10px 25px -5px rgb(0 0 0 / 0.1);
-  --shadow-float-hover: 0 20px 35px -10px rgb(0 0 0 / 0.15);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 
   /* Motion: strong ease-out for UI, ease-in-out for on-screen movement */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -226,7 +234,7 @@
   padding-left: 1.5rem;
   border-left: 3px solid var(--color-line);
   font-style: italic;
-  color: var(--color-ink-2);
+  color: var(--color-muted);
 }
 
 .article-content blockquote p {
@@ -266,7 +274,7 @@
 }
 
 .article-content img {
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   max-width: 100%;
   height: auto;
 }
@@ -357,7 +365,7 @@
   max-width: 100%;
   background: var(--color-wash);
   border: 1px solid var(--color-line-soft);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   font-size: 0.8em;
   line-height: 1.6;
   overflow-wrap: normal;
@@ -403,4 +411,18 @@
   content: "";
   display: table;
   clear: both;
+}
+
+/*
+ * Grow a small text link's tap area to 44px tall without moving the layout.
+ * The pseudo-element is invisible and only catches taps and clicks.
+ */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -14px -6px;
+  }
 }
