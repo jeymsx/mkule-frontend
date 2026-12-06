@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUpIcon } from "@/components/ui/icons";
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -43,7 +44,7 @@ export default function ScrollToTop() {
         type="button"
         onClick={scrollToTop}
         aria-label="Scroll to top"
-        className="group relative flex items-center justify-center w-12 h-12 bg-paper/80 backdrop-blur-md border border-line-soft rounded-full shadow-float hover:shadow-float-hover hover:border-brand/30 transition-[box-shadow,border-color,transform] duration-200 ease-out active:scale-[0.97]"
+        className="group relative flex items-center justify-center w-12 h-12 bg-paper/80 backdrop-blur-md border border-line-soft rounded-full shadow-float hover:border-brand/30 transition-[border-color,transform] duration-200 ease-out active:scale-[0.97]"
       >
         <svg aria-hidden="true" className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
           <circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" pathLength="100" className="text-wash-strong" />
@@ -62,21 +63,14 @@ export default function ScrollToTop() {
           />
         </svg>
 
-        <svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 text-ink-soft group-hover:text-brand group-hover:-translate-y-0.5 transition-[color,transform] duration-200 ease-out"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={3}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-        </svg>
+        <ArrowUpIcon
+          size="sm"
+          className="text-ink-soft group-hover:text-brand group-hover:-translate-y-0.5 transition-[color,transform] duration-200 ease-out"
+        />
 
         <span
           aria-hidden="true"
-          className="absolute right-full mr-4 px-2 py-1 bg-ink text-paper text-xs font-sans font-black uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap"
+          className="absolute right-full mr-4 px-2 py-1 bg-ink text-paper text-xs font-sans font-black uppercase tracking-widest rounded-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap"
         >
           Back to Top
         </span>

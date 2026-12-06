@@ -63,7 +63,7 @@ export default function RouteLoader() {
       </span>
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-[9999] flex items-center justify-center bg-paper transition-opacity duration-200 ease-out ${
+        className={`fixed inset-0 z-70 flex items-center justify-center bg-paper transition-opacity duration-150 ease-out ${
           visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

@@ -1,6 +1,7 @@
 "use client";
 
 import "./globals.css";
+import { buttonClass, textLinkClass } from "@/components/ui/primitives";
 
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
@@ -14,13 +15,13 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         <button
           type="button"
           onClick={reset}
-          className="bg-ink text-paper rounded-full px-8 py-3 font-black uppercase text-xs tracking-widest hover:bg-brand transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
+          className={buttonClass()}
         >
           Try again
         </button>
         {/* Plain <a>: a full reload is wanted when the root layout itself failed. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="text-brand font-bold uppercase tracking-widest text-xs">
+        <a href="/" className={textLinkClass}>
           Return to Homepage
         </a>
       </body>

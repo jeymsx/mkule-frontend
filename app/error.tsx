@@ -2,14 +2,14 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { SectionTag, TextLink } from "@/components/ui/primitives";
+import { Button, PageContainer, SectionTag, TextLink } from "@/components/ui/primitives";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-32 flex flex-col items-center text-center">
+    <PageContainer className="flex flex-col items-center text-center">
       <SectionTag as="span" className="mb-8">
         Error
       </SectionTag>
@@ -18,8 +18,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         This page couldn&apos;t be loaded right now. Please try again in a moment.
       </p>
       <div className="mt-12 flex flex-wrap items-center justify-center gap-8">
-        <button
-          type="button"
+        <Button
           disabled={pending}
           onClick={() =>
             startTransition(() => {
@@ -27,13 +26,12 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
               reset();
             })
           }
-          className="bg-ink text-paper rounded-full px-8 py-3 font-sans font-black uppercase text-xs tracking-widest hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
         >
           {pending ? "Retrying..." : "Try again"}
-        </button>
+        </Button>
         <TextLink href="/">Return to Homepage</TextLink>
       </div>
       {error.digest && <p className="mt-10 text-xs font-mono text-muted">Reference: {error.digest}</p>}
-    </main>
+    </PageContainer>
   );
 }

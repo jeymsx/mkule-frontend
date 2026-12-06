@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { SECTIONS, sectionHref } from "@/lib/format";
+import { fieldClass, iconButtonClass, navLinkClass } from "@/components/ui/primitives";
+import { CloseIcon, SearchIcon, SpinnerIcon } from "@/components/ui/icons";
 
 const NAV = [...SECTIONS.map((name) => ({ name, href: sectionHref(name) })), { name: "Issues", href: "/issues" }];
 
@@ -18,7 +20,7 @@ const getToday = () =>
     timeZone: "Asia/Manila",
   });
 
-const issueLinkClass = "shrink-0 whitespace-nowrap font-bold hover:text-brand transition-colors";
+const issueLinkClass = `${navLinkClass()} shrink-0 whitespace-nowrap`;
 
 export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) {
   const [scrolled, setScrolled] = useState(false);
@@ -112,7 +114,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
       >
         Skip to content
       </a>
@@ -121,14 +123,14 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
 
       <header
         className={`fixed top-0 left-0 right-0 z-50 bg-paper border-b transition-[box-shadow,border-color] duration-300 ease-out ${
-          scrolled ? "shadow-header border-line-soft" : "shadow-header-rest border-transparent"
+          scrolled ? "shadow-float border-line-soft" : "border-transparent"
         }`}
       >
         <span role="status" className="sr-only">
           {isPending ? "Searching…" : ""}
         </span>
         {isPending && (
-          <div aria-hidden="true" className="absolute top-0 left-0 w-full h-[2px] bg-wash-strong overflow-hidden z-[60]">
+          <div aria-hidden="true" className="absolute top-0 left-0 w-full h-[2px] bg-wash-strong overflow-hidden z-10">
             <div className="h-full w-full bg-brand animate-loading-bar" />
           </div>
         )}
@@ -171,7 +173,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                   setMobileOpen(!mobileOpen);
                   setSearchOpen(false);
                 }}
-                className={`-m-2 p-2 flex flex-col gap-1.5 group transition-[opacity,transform,visibility] duration-200 ease-out ${
+                className={`size-11 -ml-2.5 flex flex-col items-center justify-center gap-1.5 group transition-[opacity,transform,visibility] duration-200 ease-out ${
                   scrolled
                     ? "md:visible md:opacity-100 md:translate-x-0"
                     : "md:invisible md:opacity-0 md:-translate-x-4 md:pointer-events-none"
@@ -190,7 +192,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
             </div>
 
             <div className="flex-none flex items-center justify-center">
-              <Link href="/" className="block relative group">
+              <Link href="/" className="flex min-h-11 items-center relative group">
                 <div
                   className={`relative transition-[width,height] duration-300 ease-out ${
                     scrolled ? "h-8 w-[120px]" : "h-10 md:h-20 w-[180px] md:w-[300px]"
@@ -210,21 +212,24 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
 
             <div className="flex-1 basis-0 flex justify-end items-center">
               <div className="hidden md:flex items-center justify-end relative">
-                <button
-                  ref={desktopToggleRef}
-                  type="button"
-                  aria-label="Open search"
-                  aria-expanded={searchOpen}
-                  aria-controls="desktop-search"
-                  onClick={() => openSearch(desktopInputRef)}
-                  className={`text-muted hover:text-brand p-2 transition-[opacity,transform,visibility,color] duration-200 ease-out ${
+                {/* The wrapper fades the toggle out; the button keeps the shared icon-button transition. */}
+                <div
+                  className={`-mr-1 transition-[opacity,transform,visibility] duration-200 ease-out ${
                     searchOpen ? "invisible opacity-0 scale-95" : "visible opacity-100 scale-100"
                   }`}
                 >
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </button>
+                  <button
+                    ref={desktopToggleRef}
+                    type="button"
+                    aria-label="Open search"
+                    aria-expanded={searchOpen}
+                    aria-controls="desktop-search"
+                    onClick={() => openSearch(desktopInputRef)}
+                    className={iconButtonClass("ghost")}
+                  >
+                    <SearchIcon />
+                  </button>
+                </div>
 
                 <div
                   id="desktop-search"
@@ -252,7 +257,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                       }}
                       readOnly={isPending}
                       aria-busy={isPending}
-                      className="w-full bg-transparent border-b border-line focus:border-brand text-xs font-sans font-bold uppercase tracking-widest py-1 pl-0 pr-6 text-ink-soft placeholder:text-muted transition-colors"
+                      className={fieldClass("line", "compact", "pl-0 pr-6")}
                     />
                   </form>
                 </div>
@@ -265,17 +270,9 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                 aria-expanded={searchOpen}
                 aria-controls="mobile-search"
                 onClick={() => (searchOpen ? setSearchOpen(false) : openSearch(mobileInputRef))}
-                className="md:hidden text-muted hover:text-brand -m-2 p-2 transition-colors relative z-10"
+                className={iconButtonClass("ghost", "md:hidden -mr-3 relative z-10")}
               >
-                {searchOpen ? (
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                ) : (
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                )}
+                {searchOpen ? <CloseIcon /> : <SearchIcon />}
               </button>
             </div>
           </div>
@@ -283,7 +280,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
           <nav
             aria-label="Main"
             className={`hidden md:flex justify-center border-t overflow-hidden transition-[max-height,opacity,border-color,visibility] duration-300 ease-out ${
-              scrolled ? "max-h-0 opacity-0 invisible border-transparent" : "max-h-20 opacity-100 visible border-line-faint"
+              scrolled ? "max-h-0 opacity-0 invisible border-transparent" : "max-h-20 opacity-100 visible border-line-soft"
             }`}
           >
             <div className="h-12 flex items-center flex-wrap justify-center gap-x-6 lg:gap-x-10 gap-y-2">
@@ -292,7 +289,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                   key={item.name}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="text-xs font-sans font-bold uppercase tracking-widest text-muted hover:text-brand transition-colors relative group"
+                  className={`${navLinkClass()} group`}
                 >
                   {item.name}
                   <span
@@ -307,7 +304,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
 
         <div
           id="mobile-search"
-          className={`md:hidden absolute top-full left-0 right-0 bg-paper border-t border-line-soft px-6 py-4 shadow-xl duration-200 ease-out z-40 ${
+          className={`md:hidden absolute top-full left-0 right-0 bg-paper border-t border-line-soft px-6 py-4 shadow-float duration-200 ease-out z-10 ${
             searchOpen
               ? "visible opacity-100 translate-y-0 transition-[opacity,transform]"
               : "invisible opacity-0 -translate-y-2 pointer-events-none transition-[opacity,transform,visibility]"
@@ -328,14 +325,11 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
               onKeyDown={(e) => handleSearchKeyDown(e, mobileToggleRef)}
               readOnly={isPending}
               aria-busy={isPending}
-              className="w-full bg-wash border-none rounded-lg px-4 py-3 text-xs font-sans font-bold uppercase tracking-widest text-ink-soft focus:ring-1 focus:ring-brand transition-colors"
+              className={fieldClass("filled", "compact", "pr-10")}
             />
             {isPending && (
               <div className="absolute right-3">
-                <svg aria-hidden="true" className="animate-spin h-4 w-4 text-brand" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                </svg>
+                <SpinnerIcon className="text-brand" />
               </div>
             )}
           </form>
@@ -345,14 +339,14 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
           <nav
             id="site-menu"
             aria-label="Menu"
-            className="absolute top-full left-0 right-0 bg-paper border-t border-line-soft p-8 flex flex-col gap-6 shadow-2xl transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:-translate-y-2"
+            className="absolute top-full left-0 right-0 bg-paper border-t border-line-soft p-8 flex flex-col gap-6 shadow-float transition-[opacity,transform] duration-200 ease-out starting:opacity-0 starting:-translate-y-2"
           >
             {NAV.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="text-sm font-sans font-black uppercase tracking-widest text-center hover:text-brand transition-colors"
+                className={`${navLinkClass("lg")} text-center`}
                 onClick={() => setMobileOpen(false)}
               >
                 {item.name}

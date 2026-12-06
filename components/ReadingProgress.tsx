@@ -31,7 +31,7 @@ export default function ReadingProgress() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="fixed top-0 left-0 w-full h-1 z-[60] pointer-events-none">
+    <div aria-hidden="true" className="fixed top-0 left-0 w-full h-1 z-60 pointer-events-none">
       {/* Initial transform is inline (not scale-x-0): Tailwind's scale utilities use the
           separate `scale` property, which would multiply with the transform set on scroll. */}
       <div

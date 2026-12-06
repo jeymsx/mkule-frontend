@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Kicker, kickerClass } from "@/components/ui/primitives";
 
 interface PaginationProps {
   currentPage: number;
@@ -33,9 +34,8 @@ function getPages(current: number, total: number): PageItem[] {
   return items;
 }
 
-const STEP =
-  "group flex items-center gap-2 px-4 py-2 text-xs font-sans font-black uppercase tracking-widest";
-const NUMBER = "relative w-10 h-10 items-center justify-center text-xs font-sans font-black";
+const STEP = `group flex items-center gap-2 min-h-11 px-4 ${kickerClass}`;
+const NUMBER = "relative size-11 items-center justify-center text-xs font-sans font-black";
 
 export default function Pagination({ currentPage, totalPages, basePath, className = "mt-20 pt-16" }: PaginationProps) {
   if (totalPages <= 1) return null;
@@ -51,9 +51,9 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
 
   return (
     <nav aria-label="Pagination" className={`flex flex-col items-center gap-8 border-t border-line-soft ${className}`}>
-      <span className="text-xs font-sans font-black uppercase tracking-widest text-muted">
+      <Kicker as="span">
         Page {currentPage} of {totalPages}
-      </span>
+      </Kicker>
 
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {currentPage > 1 ? (
@@ -69,7 +69,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
             Prev
           </Link>
         ) : (
-          <span aria-disabled="true" className={`${STEP} text-ghost cursor-not-allowed`}>
+          <span aria-disabled="true" className={`${STEP} text-subtle cursor-not-allowed`}>
             Prev
           </span>
         )}
@@ -115,7 +115,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
             </span>
           </Link>
         ) : (
-          <span aria-disabled="true" className={`${STEP} text-ghost cursor-not-allowed`}>
+          <span aria-disabled="true" className={`${STEP} text-subtle cursor-not-allowed`}>
             Next
           </span>
         )}

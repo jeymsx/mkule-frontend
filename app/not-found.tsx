@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SECTIONS, sectionHref } from "@/lib/format";
+import { ButtonLink, PageContainer, SectionTag, kickerClass } from "@/components/ui/primitives";
+import { ArrowLeftIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -9,13 +11,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="max-w-7xl mx-auto px-6 py-32 flex flex-col items-center text-center">
+    <PageContainer className="flex flex-col items-center text-center">
       <div className="mb-8">
-        <div className="bg-brand px-4 py-2 rounded-sm shadow-md inline-block mb-4">
-          <span className="text-xl font-sans font-black uppercase text-on-brand leading-none tracking-tight">
-            Error 404
-          </span>
-        </div>
+        <SectionTag as="span" size="md" className="mb-4">
+          Error 404
+        </SectionTag>
         <div aria-hidden="true" className="h-[2px] w-12 bg-line mx-auto" />
       </div>
 
@@ -30,9 +30,9 @@ export default function NotFound() {
           <Link
             key={name}
             href={sectionHref(name)}
-            className="group p-4 border border-line-soft rounded-xl hover:border-brand hover:bg-wash transition-colors duration-200"
+            className="group p-4 border border-line-soft rounded-card hover:border-brand hover:bg-wash transition-colors duration-150"
           >
-            <p className="text-xs font-sans font-black uppercase tracking-widest text-muted group-hover:text-brand transition-colors duration-200">
+            <p className={`${kickerClass} text-muted group-hover:text-brand transition-colors duration-150`}>
               Go to
             </p>
             <p className="font-serif font-bold text-lg text-ink-soft">{name}</p>
@@ -41,16 +41,11 @@ export default function NotFound() {
       </div>
 
       <div className="mt-16">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-8 py-3 bg-ink text-paper rounded-full font-sans font-black uppercase text-xs tracking-widest hover:bg-brand shadow-lg transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
-        >
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
+        <ButtonLink href="/">
+          <ArrowLeftIcon size="sm" />
           Return to Homepage
-        </Link>
+        </ButtonLink>
       </div>
-    </main>
+    </PageContainer>
   );
 }
