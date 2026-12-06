@@ -27,7 +27,7 @@ export default async function IssuesPage() {
               <IssueCard title={issue.title.rendered} cover={postImage(issue)?.source_url} pdfLink={issue.acf?.pdf_link} />
               <div
                 aria-hidden="true"
-                className="absolute -bottom-6 inset-x-0 h-4 bg-ink/[0.02] blur-xl rounded-full scale-x-90 translate-y-1 group-hover/shelf:bg-ink/[0.05] transition-colors duration-300 ease-out pointer-events-none"
+                className="absolute -bottom-6 inset-x-0 h-4 bg-scrim/[0.02] blur-xl rounded-full scale-x-90 translate-y-1 group-hover/shelf:bg-scrim/[0.05] transition-colors duration-300 ease-out pointer-events-none"
               />
             </li>
           ))}

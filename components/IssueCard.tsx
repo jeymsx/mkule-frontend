@@ -121,7 +121,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 p-4 sm:p-6 bg-ink/80 backdrop-blur-sm backdrop:bg-transparent open:flex items-center justify-center opacity-0 open:opacity-100 starting:open:opacity-0 transition-[opacity,display,overlay] transition-discrete duration-200 ease-out"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 p-4 sm:p-6 bg-scrim/80 backdrop-blur-sm backdrop:bg-transparent open:flex items-center justify-center opacity-0 open:opacity-100 starting:open:opacity-0 transition-[opacity,display,overlay] transition-discrete duration-200 ease-out"
       >
         <div
           className={`flex flex-col overflow-hidden bg-paper shadow-overlay ${

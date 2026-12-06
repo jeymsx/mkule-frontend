@@ -48,7 +48,7 @@ export function SectionTag({
 }) {
   const text = size === "md" ? "text-sm" : "text-xs tracking-widest";
   return (
-    <div className={`inline-block shrink-0 bg-brand px-3 py-1 rounded-sm shadow-raised ${className}`}>
+    <div className={`inline-block shrink-0 bg-brand-fill px-3 py-1 rounded-sm shadow-raised ${className}`}>
       <Tag className={`font-sans font-black uppercase text-on-brand leading-none ${text}`}>{children}</Tag>
     </div>
   );

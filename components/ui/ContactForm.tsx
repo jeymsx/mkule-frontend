@@ -38,7 +38,7 @@ export default function ContactForm() {
   if (isSent) {
     return (
       <div className="bg-wash p-12 rounded-card border border-line-soft space-y-4 transition-[opacity,transform] duration-300 ease-out starting:opacity-0 starting:translate-y-2">
-        <div aria-hidden="true" className="w-12 h-12 bg-brand rounded-full flex items-center justify-center text-on-brand mb-4">
+        <div aria-hidden="true" className="w-12 h-12 bg-brand-fill rounded-full flex items-center justify-center text-on-brand mb-4">
           <CheckIcon />
         </div>
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-serif font-bold italic">

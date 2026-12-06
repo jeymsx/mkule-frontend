@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Dark theme: data-theme="dark" on <html>, set before first paint by the
+   script in app/layout.tsx. Only used where a token can't do the job
+   (the logo swap); everything else follows the colour tokens. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Design tokens. Tailwind's default colours, radii and shadows are reset,
  * so only the names below exist; anything else compiles to nothing.
@@ -14,8 +19,10 @@
 @theme {
   --color-*: initial;
 
-  /* Brand */
+  /* Brand. "brand" is for text, links, borders and thin accents; "brand-fill"
+     is the solid maroon behind white text (tags, badges). */
   --color-brand: #770000;
+  --color-brand-fill: #770000;
   --color-on-brand: #ffffff;
 
   /* Surfaces */
@@ -34,6 +41,9 @@
   /* Rules and borders */
   --color-line-soft: oklch(96.7% 0.003 264.542); /* gray-100, dividers */
   --color-line: oklch(92.8% 0.006 264.531); /* gray-200, borders */
+
+  /* Dims the page behind dialogs; black in both themes. */
+  --color-scrim: #000000;
 
   /* Radii: tags, inputs and small thumbnails · cards, images, panels. Pills use rounded-full. */
   --radius-*: initial;
@@ -112,6 +122,62 @@
       transform: translateX(100%);
     }
   }
+}
+
+/*
+ * Dark theme values. Same roles, same contrast rules: every text colour
+ * passes AA (4.5:1) on paper, wash and wash-strong.
+ *   ink 18:1 · ink-soft 15:1 · ink-body 12.8:1 · muted 7.4:1 · brand 6.3:1
+ */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-brand: #e57373;
+  --color-brand-fill: #8f1d1d;
+  --color-on-brand: #ffffff;
+
+  --color-paper: #0f1115;
+  --color-wash: #161920;
+  --color-wash-strong: #1e222a;
+
+  --color-ink: #f9fafb;
+  --color-ink-soft: #e5e7eb;
+  --color-ink-body: #d1d5db;
+  --color-muted: #9ca3af;
+  --color-subtle: #4b5563;
+
+  --color-line-soft: #1e222a;
+  --color-line: #2a2f38;
+
+  /* Shadows barely read on a dark page, so they lean on depth and a hairline. */
+  --shadow-raised: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-float: 0 10px 25px -5px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/*
+ * Theme switch. Browsers with view transitions cross-fade the whole page
+ * in one composited step (no per-element repaints); others fade colours
+ * through .theme-fade for the same 300ms. Reduced motion switches at once
+ * (see setTheme in components/ThemeToggle.tsx).
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition-property: color, background-color, border-color, fill, stroke, box-shadow !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: var(--ease-out) !important;
 }
 
 @layer base {
