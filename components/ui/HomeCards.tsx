@@ -52,7 +52,7 @@ const SIDE_LIST = {
     img: "grayscale-[0.3] group-hover:grayscale-0 transition-[filter] duration-300 ease-out",
     sizes: "100px",
     text: "col-span-9 space-y-1",
-    title: "text-[16px] leading-tight",
+    title: "text-base leading-tight",
     showCategory: true,
   },
   /** Opinion column next to the editorial. */

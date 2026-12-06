@@ -76,7 +76,7 @@ export default function ScrollToTop() {
 
         <span
           aria-hidden="true"
-          className="absolute right-full mr-4 px-2 py-1 bg-ink text-paper text-[9px] font-sans font-black uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap"
+          className="absolute right-full mr-4 px-2 py-1 bg-ink text-paper text-xs font-sans font-black uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap"
         >
           Back to Top
         </span>

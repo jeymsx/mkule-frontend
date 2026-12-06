@@ -82,7 +82,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <section>
                 <h2
                   id="recent-heading"
-                  className="text-[10px] font-black uppercase tracking-[0.2em] text-brand mb-6"
+                  className="text-xs font-black uppercase tracking-widest text-brand mb-6"
                 >
                   Recent Stories
                 </h2>

@@ -80,7 +80,7 @@ export default async function Home() {
                   imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <div className="absolute top-6 left-6 z-10">
-                  <span className="shrink-0 whitespace-nowrap bg-brand text-on-brand text-[10px] font-sans font-black uppercase tracking-widest px-4 py-1.5 rounded-md shadow-lg">
+                  <span className="shrink-0 whitespace-nowrap bg-brand text-on-brand text-xs font-sans font-black uppercase tracking-widest px-4 py-1.5 rounded-md shadow-lg">
                     Latest Story
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export default async function Home() {
           {sidebar.length > 0 && (
             <>
               <div className="flex items-center gap-2 mb-6">
-                <h2 className="text-[13px] font-black uppercase tracking-[0.2em] text-brand">Latest</h2>
+                <h2 className="text-sm font-black uppercase tracking-widest text-brand">Latest</h2>
                 <Rule className="bg-line-soft" />
               </div>
               <div className="space-y-6">

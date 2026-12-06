@@ -27,13 +27,13 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
               reset();
             })
           }
-          className="bg-ink text-paper rounded-full px-8 py-3 font-sans font-black uppercase text-[10px] tracking-[0.2em] hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
+          className="bg-ink text-paper rounded-full px-8 py-3 font-sans font-black uppercase text-xs tracking-widest hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
         >
           {pending ? "Retrying..." : "Try again"}
         </button>
         <TextLink href="/">Return to Homepage</TextLink>
       </div>
-      {error.digest && <p className="mt-10 text-[10px] font-mono text-subtle">Reference: {error.digest}</p>}
+      {error.digest && <p className="mt-10 text-xs font-mono text-subtle">Reference: {error.digest}</p>}
     </main>
   );
 }

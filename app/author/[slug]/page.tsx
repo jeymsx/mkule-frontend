@@ -55,14 +55,14 @@ export default async function AuthorPage({ params, searchParams }: Props) {
     <main className="max-w-5xl mx-auto px-6 py-16">
       <header className="mb-16 border-b border-line pb-6">
         <div className="flex flex-col gap-1">
-          <p className="text-[10px] font-sans font-black uppercase tracking-[0.3em] text-brand">
+          <p className="text-xs font-sans font-black uppercase tracking-widest text-brand">
             {author.slug === "editorial-board" ? "Unsigned editorials" : "Staff Writer"}
           </p>
           <h1 className="text-4xl md:text-5xl font-serif font-black uppercase leading-tight tracking-tight break-words [overflow-wrap:anywhere] [text-wrap:balance]">
             {name}
           </h1>
           {description && (
-            <p className="mt-4 text-muted max-w-xl font-light leading-relaxed italic text-sm break-words">
+            <p className="mt-4 text-muted max-w-xl font-normal leading-relaxed italic text-sm break-words">
               {description}
             </p>
           )}

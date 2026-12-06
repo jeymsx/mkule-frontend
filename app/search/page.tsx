@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 }
 
 const SORT_LINK =
-  "px-3 py-1 text-[10px] font-sans font-black uppercase tracking-tight rounded-sm transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.97]";
+  "px-3 py-1 text-xs font-sans font-black uppercase tracking-tight rounded-sm transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.97]";
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <div className="flex flex-wrap items-center gap-4 min-w-0">
               <SectionTag as="span">Search</SectionTag>
               <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
-                <span className="text-[11px] font-sans font-bold uppercase tracking-widest text-subtle">Results for</span>
+                <span className="text-xs font-sans font-bold uppercase tracking-widest text-subtle">Results for</span>
                 <h1 className="text-lg font-serif font-bold italic text-ink-soft leading-snug min-w-0 break-words [overflow-wrap:anywhere]">
                   &ldquo;{query}&rdquo;
                 </h1>

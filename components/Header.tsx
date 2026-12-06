@@ -138,7 +138,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
             scrolled ? "max-h-0 opacity-0 invisible border-transparent" : "max-h-16 opacity-100 visible border-line-soft"
           }`}
         >
-          <div className="max-w-7xl mx-auto px-6 h-8 flex items-center justify-between gap-4 text-[10px] md:text-[11px] font-sans uppercase tracking-widest text-muted">
+          <div className="max-w-7xl mx-auto px-6 h-8 flex items-center justify-between gap-4 text-xs font-sans uppercase tracking-widest text-muted">
             <span className="min-w-0 truncate">{currentDate}</span>
 
             {latestIssueUrl ? (
@@ -252,7 +252,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                       }}
                       readOnly={isPending}
                       aria-busy={isPending}
-                      className="w-full bg-transparent border-b border-line focus:border-brand text-[11px] font-sans font-bold uppercase tracking-widest py-1 pl-0 pr-6 text-ink-soft placeholder:text-faint transition-colors"
+                      className="w-full bg-transparent border-b border-line focus:border-brand text-xs font-sans font-bold uppercase tracking-widest py-1 pl-0 pr-6 text-ink-soft placeholder:text-faint transition-colors"
                     />
                   </form>
                 </div>
@@ -292,7 +292,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                   key={item.name}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="text-[12px] font-sans font-bold uppercase tracking-[0.25em] text-muted hover:text-brand transition-colors relative group"
+                  className="text-xs font-sans font-bold uppercase tracking-widest text-muted hover:text-brand transition-colors relative group"
                 >
                   {item.name}
                   <span

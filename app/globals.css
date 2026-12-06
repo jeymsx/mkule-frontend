@@ -44,7 +44,53 @@
   --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   --default-transition-duration: 150ms;
 
-  /* Fonts (next/font variables set on <body>) */
+  /*
+   * Type scale. Only these sizes, weights and letter-spacings exist: any
+   * other text-*, font-* weight or tracking-* class compiles to nothing.
+   * 12px is the floor, so there is no "mini" text.
+   *   xs    12  labels, bylines, dates, buttons (uppercase + widest)
+   *   sm    14  secondary copy, nav, captions
+   *   base  16  UI copy, small card headlines
+   *   lg    18  excerpts, lead text, card headlines
+   *   xl    20  section headlines
+   *   2xl   24  list headlines
+   *   4xl   36  page titles (phone)
+   *   5xl   48  page titles
+   *   6xl   60  article and hero titles
+   */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+
+  /* Three weights: body, emphasis, display/labels. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Three letter-spacings: headlines, reset, uppercase labels. */
+  --tracking-*: initial;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-widest: 0.1em;
+
+  /* Fonts (next/font variables set on <html>) */
   --font-serif: var(--font-merriweather), ui-serif, Georgia, serif;
   --font-sans: var(--font-libre-franklin), ui-sans-serif, system-ui, sans-serif;
 
@@ -99,7 +145,7 @@
 
 .article-content {
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: var(--text-lg); /* 18px */
   line-height: 1.8;
   letter-spacing: -0.01em;
   color: var(--color-ink-body);
@@ -108,7 +154,7 @@
 
 @media (min-width: 768px) {
   .article-content {
-    font-size: 21px;
+    font-size: var(--text-xl); /* 20px */
   }
 }
 
@@ -121,7 +167,7 @@
 .article-content h3,
 .article-content h4 {
   font-family: var(--font-serif);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.02em;
   margin-top: 3rem;
   margin-bottom: 1.5rem;
@@ -211,7 +257,7 @@
 
 .article-content a {
   color: var(--color-brand);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 

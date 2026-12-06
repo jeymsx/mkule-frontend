@@ -34,8 +34,8 @@ function getPages(current: number, total: number): PageItem[] {
 }
 
 const STEP =
-  "group flex items-center gap-2 px-4 py-2 text-[10px] font-sans font-black uppercase tracking-widest";
-const NUMBER = "relative w-10 h-10 items-center justify-center text-[11px] font-sans font-black";
+  "group flex items-center gap-2 px-4 py-2 text-xs font-sans font-black uppercase tracking-widest";
+const NUMBER = "relative w-10 h-10 items-center justify-center text-xs font-sans font-black";
 
 export default function Pagination({ currentPage, totalPages, basePath, className = "mt-20 pt-16" }: PaginationProps) {
   if (totalPages <= 1) return null;
@@ -51,7 +51,7 @@ export default function Pagination({ currentPage, totalPages, basePath, classNam
 
   return (
     <nav aria-label="Pagination" className={`flex flex-col items-center gap-8 border-t border-line-soft ${className}`}>
-      <span className="text-[10px] font-sans font-black uppercase tracking-[0.3em] text-subtle">
+      <span className="text-xs font-sans font-black uppercase tracking-widest text-subtle">
         Page {currentPage} of {totalPages}
       </span>
 

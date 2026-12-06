@@ -12,7 +12,7 @@ import { SITE_URL, toDriveView } from "@/lib/format";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
-  weight: ["300", "400", "700", "900"],
+  weight: ["400", "700", "900"],
   variable: "--font-merriweather",
 });
 

@@ -12,7 +12,7 @@ export default function NotFound() {
     <main className="max-w-7xl mx-auto px-6 py-32 flex flex-col items-center text-center">
       <div className="mb-8">
         <div className="bg-brand px-4 py-2 rounded-sm shadow-md inline-block mb-4">
-          <span className="text-xl font-sans font-black uppercase text-on-brand leading-none tracking-tighter">
+          <span className="text-xl font-sans font-black uppercase text-on-brand leading-none tracking-tight">
             Error 404
           </span>
         </div>
@@ -21,7 +21,7 @@ export default function NotFound() {
 
       <h1 className="text-5xl md:text-6xl font-serif font-black tracking-tight mb-6">Page Not Found</h1>
 
-      <p className="text-lg font-sans font-light text-muted max-w-md mx-auto leading-relaxed mb-12">
+      <p className="text-lg font-sans font-normal text-muted max-w-md mx-auto leading-relaxed mb-12">
         The article or page you are looking for might have been moved, deleted, or does not exist.
       </p>
 
@@ -32,7 +32,7 @@ export default function NotFound() {
             href={sectionHref(name)}
             className="group p-4 border border-line-soft rounded-xl hover:border-brand hover:bg-wash transition-colors duration-200"
           >
-            <p className="text-[10px] font-sans font-black uppercase tracking-widest text-subtle group-hover:text-brand transition-colors duration-200">
+            <p className="text-xs font-sans font-black uppercase tracking-widest text-subtle group-hover:text-brand transition-colors duration-200">
               Go to
             </p>
             <p className="font-serif font-bold text-lg text-ink-soft">{name}</p>
@@ -43,7 +43,7 @@ export default function NotFound() {
       <div className="mt-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-8 py-3 bg-ink text-paper rounded-full font-sans font-black uppercase text-[10px] tracking-[0.2em] hover:bg-brand shadow-lg transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
+          className="inline-flex items-center gap-2 px-8 py-3 bg-ink text-paper rounded-full font-sans font-black uppercase text-xs tracking-widest hover:bg-brand shadow-lg transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
         >
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

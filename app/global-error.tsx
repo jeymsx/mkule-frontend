@@ -14,7 +14,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         <button
           type="button"
           onClick={reset}
-          className="bg-ink text-paper rounded-full px-8 py-3 font-black uppercase text-[10px] tracking-[0.2em] hover:bg-brand transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
+          className="bg-ink text-paper rounded-full px-8 py-3 font-black uppercase text-xs tracking-widest hover:bg-brand transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
         >
           Try again
         </button>

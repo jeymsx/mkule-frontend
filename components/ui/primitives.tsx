@@ -14,7 +14,7 @@ export function SectionTag({
   size?: "sm" | "md";
   className?: string;
 }) {
-  const text = size === "md" ? "text-sm" : "text-[10px] tracking-widest";
+  const text = size === "md" ? "text-sm" : "text-xs tracking-widest";
   return (
     <div className={`inline-block shrink-0 bg-brand px-3 py-1 rounded-sm shadow-sm ${className}`}>
       <Tag className={`font-sans font-black uppercase text-on-brand leading-none ${text}`}>{children}</Tag>
@@ -44,14 +44,14 @@ export function Rule({ className = "bg-line" }: { className?: string }) {
 /** Small red uppercase label above a headline (category or kicker). */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`text-[10px] font-sans font-black uppercase tracking-widest text-brand ${className}`}>{children}</p>
+    <p className={`text-xs font-sans font-black uppercase tracking-widest text-brand ${className}`}>{children}</p>
   );
 }
 
 /** "/ Author  Feb 12, 2026" byline under cards. */
 export function PostMeta({ author, date, className = "" }: { author?: string; date: string; className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-1.5 text-[10px] font-bold uppercase tracking-tighter text-subtle ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-1.5 text-xs font-bold uppercase tracking-widest text-subtle ${className}`}>
       <span className="text-ink-2 italic min-w-0 break-words">/ {author || "Staff"}</span>
       <time dateTime={date} className="whitespace-nowrap">
         {formatShortDate(date)}
@@ -65,7 +65,7 @@ export function ArrowLink({ href, children, className = "" }: { href: string; ch
   return (
     <Link
       href={href}
-      className={`group/arrow inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-subtle hover:text-brand transition-colors ${className}`}
+      className={`group/arrow inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold uppercase tracking-widest text-subtle hover:text-brand transition-colors ${className}`}
     >
       {children}
       <span aria-hidden="true" className="transition-transform duration-200 group-hover/arrow:translate-x-1">

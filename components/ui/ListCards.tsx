@@ -19,7 +19,7 @@ const VARIANTS = {
     sizes: "(max-width: 768px) 100vw, 260px",
     body: "md:col-span-8 space-y-3",
     headline: "text-2xl",
-    excerpt: "text-ink-3 line-clamp-2 font-light tracking-tight",
+    excerpt: "text-ink-3 line-clamp-2 font-normal tracking-tight",
     byline: "pt-1 flex flex-col gap-0.5",
     author: "text-muted",
   },
@@ -30,8 +30,8 @@ const VARIANTS = {
     img: "transition-transform duration-500 ease-out group-hover:scale-105",
     sizes: "(max-width: 768px) 100vw, 300px",
     body: "md:col-span-8 space-y-3",
-    headline: "text-2xl md:text-3xl",
-    excerpt: "text-muted line-clamp-2 font-light",
+    headline: "text-xl md:text-2xl",
+    excerpt: "text-muted line-clamp-2 font-normal",
     byline: "pt-2 flex flex-col gap-1",
     author: "text-ink-soft",
   },
@@ -42,7 +42,7 @@ const VARIANTS = {
     img: "grayscale-[0.3] transition-[transform,filter] duration-400 ease-out group-hover:grayscale-0 group-hover:scale-105",
     sizes: "(max-width: 768px) 100vw, 340px",
     body: "flex-1 flex flex-col justify-center space-y-2.5",
-    headline: "text-2xl md:text-3xl",
+    headline: "text-xl md:text-2xl",
     excerpt: "text-ink-3 line-clamp-2 md:line-clamp-3 font-normal tracking-tight max-w-2xl",
     byline: "pt-2",
     author: "text-ink-soft",
@@ -53,7 +53,7 @@ const VARIANTS = {
 function Byline({ post, linked, className }: { post: WPPost; linked: boolean; className: string }) {
   const name = toPlainText(postAuthorName(post));
   const slug = postAuthor(post)?.slug;
-  const classes = `text-[10px] font-bold uppercase tracking-tighter break-words [overflow-wrap:anywhere] ${className}`;
+  const classes = `text-xs font-bold uppercase tracking-widest break-words [overflow-wrap:anywhere] ${className}`;
 
   return linked && slug ? (
     <Link href={`/author/${slug}`} className={`${classes} hover:text-brand transition-colors duration-200`}>
@@ -82,8 +82,8 @@ export function PostListItem({
   const date = (
     <time
       dateTime={post.date}
-      className={`text-[10px] uppercase tracking-tighter text-subtle ${
-        variant === "search" ? "font-sans font-bold whitespace-nowrap" : "font-medium"
+      className={`text-xs uppercase tracking-widest text-subtle ${
+        variant === "search" ? "font-sans font-bold whitespace-nowrap" : "font-normal"
       }`}
     >
       {formatLongDate(post.date)}
@@ -150,13 +150,13 @@ export function RelatedCard({ post }: { post: WPPost }) {
           <Link href={href}>{toPlainText(post.title.rendered)}</Link>
         </h3>
 
-        {excerpt && <p className="text-muted line-clamp-2 font-light leading-snug mt-2 break-words">{excerpt}</p>}
+        {excerpt && <p className="text-muted line-clamp-2 font-normal leading-snug mt-2 break-words">{excerpt}</p>}
 
         <div className="pt-2 flex flex-col gap-0.5">
-          <p className="text-[9px] font-bold uppercase tracking-tighter text-ink-soft break-words [overflow-wrap:anywhere]">
+          <p className="text-xs font-bold uppercase tracking-widest text-ink-soft break-words [overflow-wrap:anywhere]">
             / {toPlainText(postAuthorName(post))}
           </p>
-          <time dateTime={post.date} className="text-[9px] font-medium uppercase tracking-tighter text-subtle">
+          <time dateTime={post.date} className="text-xs font-normal uppercase tracking-widest text-subtle">
             {formatLongDate(post.date)}
           </time>
         </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SECTIONS, sectionHref } from "@/lib/format";
 
 const SECTION_LINKS = [...SECTIONS.map((name) => ({ name, href: sectionHref(name) })), { name: "Issues", href: "/issues" }];
-const navLinkClass = "text-[11px] font-sans font-black uppercase tracking-[0.15em] text-muted hover:text-brand transition-colors";
+const navLinkClass = "text-xs font-sans font-black uppercase tracking-widest text-muted hover:text-brand transition-colors";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,15 +27,15 @@ export default function Footer() {
             </Link>
 
             <div className="space-y-2">
-              <p className="text-[11px] md:text-[14px] font-sans tracking-tight text-ink-3">
+              <p className="text-xs md:text-sm font-sans tracking-tight text-ink-3">
                 Official Student Publication of the University of the Philippines Manila
               </p>
-              <p className="text-[9px] md:text-[11px] font-sans font-bold uppercase tracking-[0.3em] text-brand">
+              <p className="text-xs font-sans font-bold uppercase tracking-widest text-brand">
                 Magna est veritas et prevaelebit
               </p>
             </div>
 
-            <div className="text-[13px] md:text-sm text-ink-2 leading-relaxed space-y-2">
+            <div className="text-sm text-ink-2 leading-relaxed space-y-2">
               <p>4th Floor Student Center,<br />UP Manila, Ermita, Philippines</p>
               <p>
                 <a href="mailto:mkule.upm@up.edu.ph" className="hover:text-brand transition-colors font-bold">
@@ -65,7 +65,7 @@ export default function Footer() {
 
             <nav
               aria-label="About the Collegian"
-              className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-[10px] font-sans font-bold uppercase tracking-widest text-subtle mb-8 border-t border-line pt-4 w-full md:w-auto"
+              className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-xs font-sans font-bold uppercase tracking-widest text-subtle mb-8 border-t border-line pt-4 w-full md:w-auto"
             >
               <Link href="/about" className="hover:text-brand transition-colors">About Us</Link>
               <Link href="/editorial-board" className="hover:text-brand transition-colors">Editorial Board</Link>
@@ -79,7 +79,7 @@ export default function Footer() {
               <SocialIcon platform="tiktok" href="https://tiktok.com/@themanilacollegian" />
             </div>
 
-            <p className="text-[10px] md:text-[11px] font-sans font-bold uppercase tracking-widest text-subtle">
+            <p className="text-xs font-sans font-bold uppercase tracking-widest text-subtle">
               © {currentYear} Mkule. All Rights Reserved.
             </p>
           </div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendEmailAction } from "@/lib/actions";
 
-const labelClass = "text-[10px] font-sans font-black uppercase tracking-widest text-subtle";
+const labelClass = "text-xs font-sans font-black uppercase tracking-widest text-subtle";
 const fieldClass = "w-full border-b border-line bg-transparent focus:border-brand transition-colors";
 
 export default function ContactForm() {
@@ -42,7 +42,7 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-serif font-bold italic">
+        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-serif font-bold italic">
           Message Received.
         </h2>
         <p className="text-muted font-sans tracking-tight">
@@ -54,7 +54,7 @@ export default function ContactForm() {
             setIsSent(false);
             requestAnimationFrame(() => subjectRef.current?.focus());
           }}
-          className="text-[10px] font-sans font-black uppercase tracking-widest text-brand border-b border-brand pb-1 pt-4 transition-transform duration-200 ease-out active:scale-[0.97]"
+          className="text-xs font-sans font-black uppercase tracking-widest text-brand border-b border-brand pb-1 pt-4 transition-transform duration-200 ease-out active:scale-[0.97]"
         >
           Send another message
         </button>
@@ -125,7 +125,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="px-12 py-4 bg-ink text-paper text-[10px] font-sans font-black uppercase tracking-[0.2em] hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed shadow-lg shadow-ghost transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
+        className="px-12 py-4 bg-ink text-paper text-xs font-sans font-black uppercase tracking-widest hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed shadow-lg shadow-ghost transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
       >
         {isPending ? "Sending..." : "Send Message"}
       </button>
