@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Rule } from "@/components/ui/primitives";
+import { Kicker, PageContainer, Rule } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Editorial Board",
@@ -27,10 +27,10 @@ const SECTION_EDITORS: Member[] = [
 
 export default function EditorialBoardPage() {
   return (
-    <main className="max-w-4xl mx-auto px-6 py-24">
+    <PageContainer width="reading">
       <header className="mb-20">
         <h1 className="text-5xl md:text-6xl font-serif font-black mb-4 tracking-tight">Editorial Board</h1>
-        <p className="text-xs font-sans font-black uppercase tracking-widest text-brand">Academic Year 2025–2026</p>
+        <Kicker tone="brand">Academic Year 2025–2026</Kicker>
       </header>
 
       <section className="mb-20">
@@ -50,14 +50,16 @@ export default function EditorialBoardPage() {
           ))}
         </div>
       </section>
-    </main>
+    </PageContainer>
   );
 }
 
 function SectionHeader({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-4 mb-10">
-      <h2 className="text-xs font-sans font-black uppercase tracking-widest text-muted whitespace-nowrap">{title}</h2>
+      <Kicker as="h2" className="whitespace-nowrap">
+        {title}
+      </Kicker>
       <Rule className="bg-line-soft" />
     </div>
   );
@@ -66,9 +68,11 @@ function SectionHeader({ title }: { title: string }) {
 function BoardMember({ role, name, course }: Member) {
   return (
     <div className="min-w-0">
-      <p className="text-xs font-sans font-black uppercase tracking-widest text-brand mb-1">{role}</p>
+      <Kicker tone="brand" className="mb-1">
+        {role}
+      </Kicker>
       <p className="text-2xl font-serif font-bold leading-tight break-words">{name}</p>
-      {course && <p className="text-xs font-sans font-bold uppercase tracking-widest text-muted mt-1">{course}</p>}
+      {course && <Kicker className="mt-1">{course}</Kicker>}
     </div>
   );
 }

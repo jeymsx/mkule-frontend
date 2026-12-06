@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageContainer } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-20">
+    <PageContainer width="reading">
       <h1 className="text-4xl font-serif font-black mb-8">About The Manila Collegian</h1>
 
       <div className="space-y-6 text-lg leading-relaxed">
@@ -20,6 +21,6 @@ export default function AboutPage() {
           student voices, investigative reporting, and cultural discourse.
         </p>
       </div>
-    </main>
+    </PageContainer>
   );
 }

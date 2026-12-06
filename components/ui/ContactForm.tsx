@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendEmailAction } from "@/lib/actions";
+import { CheckIcon } from "./icons";
+import { Button, Kicker, fieldClass, textLinkClass } from "./primitives";
 
-const labelClass = "text-xs font-sans font-black uppercase tracking-widest text-muted";
-const fieldClass = "w-full border-b border-line bg-transparent focus:border-brand transition-colors";
+const inputClass = fieldClass("line", "large");
 
 export default function ContactForm() {
   const [isPending, setIsPending] = useState(false);
@@ -36,11 +37,9 @@ export default function ContactForm() {
 
   if (isSent) {
     return (
-      <div className="bg-wash p-12 rounded-xl border border-line-soft space-y-4 transition-[opacity,transform] duration-300 ease-out starting:opacity-0 starting:translate-y-2">
+      <div className="bg-wash p-12 rounded-card border border-line-soft space-y-4 transition-[opacity,transform] duration-300 ease-out starting:opacity-0 starting:translate-y-2">
         <div aria-hidden="true" className="w-12 h-12 bg-brand rounded-full flex items-center justify-center text-on-brand mb-4">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-          </svg>
+          <CheckIcon />
         </div>
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-serif font-bold italic">
           Message Received.
@@ -54,7 +53,7 @@ export default function ContactForm() {
             setIsSent(false);
             requestAnimationFrame(() => subjectRef.current?.focus());
           }}
-          className="text-xs font-sans font-black uppercase tracking-widest text-brand border-b border-brand pb-1 pt-4 transition-transform duration-200 ease-out active:scale-[0.97]"
+          className={`${textLinkClass} mt-4`}
         >
           Send another message
         </button>
@@ -65,9 +64,9 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} aria-busy={isPending} className="relative space-y-12">
       <div className="space-y-3">
-        <label htmlFor="contact-subject" className={labelClass}>
+        <Kicker as="label" htmlFor="contact-subject">
           Subject
-        </label>
+        </Kicker>
         <input
           ref={subjectRef}
           id="contact-subject"
@@ -76,14 +75,14 @@ export default function ContactForm() {
           required
           maxLength={200}
           placeholder="What is this regarding?"
-          className={`${fieldClass} py-4 text-xl font-sans placeholder:text-muted`}
+          className={inputClass}
         />
       </div>
 
       <div className="space-y-3">
-        <label htmlFor="contact-message" className={labelClass}>
+        <Kicker as="label" htmlFor="contact-message">
           Message
-        </label>
+        </Kicker>
         <textarea
           id="contact-message"
           name="message"
@@ -91,22 +90,22 @@ export default function ContactForm() {
           rows={5}
           maxLength={5000}
           placeholder="Write your message here..."
-          className={`${fieldClass} py-4 text-xl font-sans resize-none placeholder:text-muted`}
+          className={`${inputClass} resize-none`}
         />
       </div>
 
       <div className="grid md:grid-cols-2 gap-10">
         <div className="space-y-3">
-          <label htmlFor="contact-name" className={labelClass}>
+          <Kicker as="label" htmlFor="contact-name">
             Your Name (optional)
-          </label>
-          <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} className={`${fieldClass} py-3`} />
+          </Kicker>
+          <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} className={inputClass} />
         </div>
         <div className="space-y-3">
-          <label htmlFor="contact-email" className={labelClass}>
+          <Kicker as="label" htmlFor="contact-email">
             Email Address
-          </label>
-          <input id="contact-email" name="email" type="email" required autoComplete="email" maxLength={320} className={`${fieldClass} py-3`} />
+          </Kicker>
+          <input id="contact-email" name="email" type="email" required autoComplete="email" maxLength={320} className={inputClass} />
         </div>
       </div>
 
@@ -122,13 +121,9 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="px-12 py-4 bg-ink text-paper text-xs font-sans font-black uppercase tracking-widest hover:bg-brand disabled:bg-subtle disabled:cursor-not-allowed shadow-lg shadow-ghost transition-[background-color,transform] duration-200 ease-out active:scale-[0.97]"
-      >
+      <Button type="submit" size="lg" disabled={isPending}>
         {isPending ? "Sending..." : "Send Message"}
-      </button>
+      </Button>
     </form>
   );
 }

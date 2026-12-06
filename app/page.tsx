@@ -4,7 +4,17 @@ import IssueCard from "@/components/IssueCard";
 import CategorySection from "@/components/CategorySection";
 import PostImage from "@/components/ui/PostImage";
 import { SideListCard } from "@/components/ui/HomeCards";
-import { ArrowLink, EmptyState, Eyebrow, LoadError, PostMeta, Rule, SectionTag } from "@/components/ui/primitives";
+import {
+  ArrowLink,
+  EmptyState,
+  Eyebrow,
+  Kicker,
+  LoadError,
+  PageContainer,
+  PostMeta,
+  Rule,
+  SectionTag,
+} from "@/components/ui/primitives";
 import { postAuthorName, postCategory, postHref, postImage, SECTIONS, toPlainText } from "@/lib/format";
 import type { WPPost } from "@/lib/types";
 
@@ -17,15 +27,15 @@ function FeatureCard({ post }: { post: WPPost }) {
           src={postImage(post)?.source_url}
           alt=""
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="aspect-[4/3] rounded-lg"
-          imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+          className="aspect-[4/3] rounded-card"
+          imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
         />
       </Link>
       <div className="space-y-2">
         <Eyebrow className="mb-1">{toPlainText(postCategory(post))}</Eyebrow>
-        <Link href={postHref(post)} className="block">
+        <Link href={postHref(post)} className="block py-3 -my-3">
           <h2
-            className="font-serif font-bold text-base leading-snug group-hover:text-brand transition-colors duration-300 ease-out line-clamp-2 [overflow-wrap:anywhere]"
+            className="font-serif font-bold text-base leading-snug group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]"
             dangerouslySetInnerHTML={{ __html: post.title.rendered }}
           />
         </Link>
@@ -60,7 +70,7 @@ export default async function Home() {
   const sectionsFailed = sectionResults.every((result) => !result.ok);
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-paper text-ink-soft">
+    <PageContainer width="wide" className="bg-paper text-ink-soft">
       <section className="grid lg:grid-cols-12 gap-12 mb-16 border-b border-line pb-10">
         <div className="lg:col-span-8 min-w-0">
           {!featured ? (
@@ -76,13 +86,13 @@ export default async function Home() {
                   alt=""
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
-                  className="aspect-[3/4] sm:aspect-[16/9] rounded-2xl shadow-sm"
-                  imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="aspect-[3/4] sm:aspect-[16/9] rounded-card shadow-raised"
+                  imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
                 />
                 <div className="absolute top-6 left-6 z-10">
-                  <span className="shrink-0 whitespace-nowrap bg-brand text-on-brand text-xs font-sans font-black uppercase tracking-widest px-4 py-1.5 rounded-md shadow-lg">
+                  <SectionTag as="span" className="whitespace-nowrap">
                     Latest Story
-                  </span>
+                  </SectionTag>
                 </div>
               </Link>
 
@@ -91,7 +101,7 @@ export default async function Home() {
 
                 <Link href={postHref(featured)} className="block">
                   <h1
-                    className="text-4xl md:text-5xl font-serif font-black leading-[1.1] tracking-tight group-hover:text-brand transition-colors duration-300 ease-out [overflow-wrap:anywhere]"
+                    className="text-4xl md:text-5xl font-serif font-black leading-[1.1] tracking-tight group-hover:text-brand transition-colors duration-150 ease-out [overflow-wrap:anywhere]"
                     dangerouslySetInnerHTML={{ __html: featured.title.rendered }}
                   />
                 </Link>
@@ -120,7 +130,9 @@ export default async function Home() {
           {sidebar.length > 0 && (
             <>
               <div className="flex items-center gap-2 mb-6">
-                <h2 className="text-sm font-black uppercase tracking-widest text-brand">Latest</h2>
+                <Kicker as="h2" tone="brand">
+                  Latest
+                </Kicker>
                 <Rule className="bg-line-soft" />
               </div>
               <div className="space-y-6">
@@ -181,6 +193,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-    </main>
+    </PageContainer>
   );
 }

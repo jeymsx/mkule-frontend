@@ -29,15 +29,15 @@ export function CompactCard({
         src={postImage(post)?.source_url}
         alt=""
         sizes={sizes}
-        className="aspect-[4/3] rounded-md shadow-sm"
-        imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+        className="aspect-[4/3] rounded-card shadow-raised"
+        imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
       />
       <div className="space-y-3">
         <h3
-          className="font-serif font-bold text-lg leading-tight group-hover:text-brand transition-colors duration-300 ease-out [overflow-wrap:anywhere]"
+          className="font-serif font-bold text-lg leading-tight group-hover:text-brand transition-colors duration-150 ease-out [overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: post.title.rendered }}
         />
-        {excerpt && <p className="text-sm text-ink-3 line-clamp-2 font-normal leading-relaxed">{excerpt}</p>}
+        {excerpt && <p className="text-sm text-muted line-clamp-2 font-normal leading-relaxed">{excerpt}</p>}
         <PostMeta author={postAuthorName(post)} date={post.date} />
       </div>
     </Link>
@@ -57,9 +57,9 @@ const SIDE_LIST = {
   },
   /** Opinion column next to the editorial. */
   opinion: {
-    link: "gap-4 border-line-faint",
-    thumb: "col-span-4 rounded-md shadow-sm",
-    img: "transition-transform duration-500 ease-out group-hover:scale-105",
+    link: "gap-4 border-line-soft",
+    thumb: "col-span-4 rounded-card shadow-raised",
+    img: "transition-transform duration-300 ease-out group-hover:scale-105",
     sizes: "120px",
     text: "col-span-8 space-y-2",
     title: "text-base leading-snug",
@@ -85,7 +85,7 @@ export function SideListCard({ post, variant }: { post: WPPost; variant: keyof t
       <div className={`min-w-0 ${v.text}`}>
         {v.showCategory && <Eyebrow className="mb-1">{toPlainText(postCategory(post))}</Eyebrow>}
         <h3
-          className={`font-serif font-bold ${v.title} group-hover:text-brand transition-colors duration-300 ease-out line-clamp-2 [overflow-wrap:anywhere]`}
+          className={`font-serif font-bold ${v.title} group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]`}
           dangerouslySetInnerHTML={{ __html: post.title.rendered }}
         />
         <PostMeta author={postAuthorName(post)} date={post.date} />

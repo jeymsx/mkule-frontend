@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Pagination, { parsePage } from "@/components/Pagination";
 import { PostListItem } from "@/components/ui/ListCards";
-import { EmptyState, LoadError, PageHeader, TextLink } from "@/components/ui/primitives";
+import { EmptyState, Kicker, LoadError, PageContainer, PageHeader, TextLink } from "@/components/ui/primitives";
 import { getCategory, getLatestPosts, getPostsByCategory } from "@/lib/api";
 import type { WPPost } from "@/lib/types";
 import { postHref, toPlainText } from "@/lib/format";
@@ -39,10 +39,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       if (first.ok) notFound();
     }
     return (
-      <main className="max-w-7xl mx-auto px-6 py-16">
+      <PageContainer width="wide">
         <PageHeader title={slug.replace(/-/g, " ")} />
         <LoadError />
-      </main>
+      </PageContainer>
     );
   }
   if (!res.category) notFound();
@@ -51,7 +51,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const posts: WPPost[] = res.items;
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-16">
+    <PageContainer width="wide">
       <PageHeader title={name} />
 
       <div className="grid lg:grid-cols-12 gap-16">
@@ -80,19 +80,16 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <aside aria-labelledby="recent-heading" className="lg:col-span-4 min-w-0">
             <div className="sticky top-28 space-y-12">
               <section>
-                <h2
-                  id="recent-heading"
-                  className="text-xs font-black uppercase tracking-widest text-brand mb-6"
-                >
+                <Kicker as="h2" id="recent-heading" tone="brand" className="mb-6">
                   Recent Stories
-                </h2>
+                </Kicker>
                 <div className="space-y-6">
                   {recent.items.map((post) => (
                     <h3
                       key={post.id}
                       className="font-serif font-bold text-sm leading-snug break-words [overflow-wrap:anywhere]"
                     >
-                      <Link href={postHref(post)} className="block hover:text-brand transition-colors">
+                      <Link href={postHref(post)} className="block py-3.5 -my-3.5 hover:text-brand transition-colors duration-150">
                         {toPlainText(post.title.rendered)}
                       </Link>
                     </h3>
@@ -103,6 +100,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </aside>
         )}
       </div>
-    </main>
+    </PageContainer>
   );
 }

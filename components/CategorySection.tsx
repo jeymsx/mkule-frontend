@@ -66,14 +66,14 @@ export default function CategorySection({
                   src={postImage(featured)?.source_url}
                   alt=""
                   sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="aspect-[16/10] rounded-lg shadow-sm"
-                  imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="aspect-[16/9] rounded-card shadow-raised"
+                  imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
                 />
                 <h3
-                  className="text-4xl font-serif font-black leading-tight group-hover:text-brand transition-colors duration-300 ease-out [overflow-wrap:anywhere]"
+                  className="text-4xl font-serif font-black leading-tight group-hover:text-brand transition-colors duration-150 ease-out [overflow-wrap:anywhere]"
                   dangerouslySetInnerHTML={{ __html: featured.title.rendered }}
                 />
-                {excerpt && <p className="text-ink-2 text-lg font-normal line-clamp-3 leading-relaxed">{excerpt}</p>}
+                {excerpt && <p className="text-ink-body text-lg font-normal line-clamp-3 leading-relaxed">{excerpt}</p>}
                 <PostMeta author={postAuthorName(featured)} date={featured.date} />
               </Link>
             </div>
