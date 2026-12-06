@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Merriweather, Libre_Franklin } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
@@ -9,6 +9,7 @@ import RouteLoader from "@/components/RouteLoader";
 import ScrollToTop from "@/components/ScrollToTop";
 import { getLatestIssuePdf } from "@/lib/api";
 import { SITE_URL, toDriveView } from "@/lib/format";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
@@ -30,13 +31,22 @@ export const metadata: Metadata = {
   description: "Official Student Publication of the University of the Philippines Manila.",
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: "#ffffff",
+};
+
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const latestIssuePdf = await getLatestIssuePdf();
 
   return (
-    <html lang="en" className={`${merriweather.variable} ${libreFranklin.variable}`}>
+    // data-theme is set by THEME_SCRIPT before React hydrates, so the attribute differs from the server HTML.
+    <html lang="en" className={`${merriweather.variable} ${libreFranklin.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <Header latestIssueUrl={latestIssuePdf ? toDriveView(latestIssuePdf) : undefined} />
 

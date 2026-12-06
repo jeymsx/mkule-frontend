@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type FormEvent, type KeyboardEvent, type RefObject } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { SECTIONS, sectionHref } from "@/lib/format";
 import { fieldClass, iconButtonClass, navLinkClass } from "@/components/ui/primitives";
 import { CloseIcon, SearchIcon, SpinnerIcon } from "@/components/ui/icons";
+import Logo from "@/components/ui/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV = [...SECTIONS.map((name) => ({ name, href: sectionHref(name) })), { name: "Issues", href: "/issues" }];
 
@@ -198,14 +199,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                     scrolled ? "h-8 w-[120px]" : "h-10 md:h-20 w-[180px] md:w-[300px]"
                   }`}
                 >
-                  <Image
-                    src="/logo-header.png"
-                    alt="The Manila Collegian home"
-                    fill
-                    sizes="(max-width: 768px) 180px, 300px"
-                    className="object-contain"
-                    preload
-                  />
+                  <Logo sizes="(max-width: 768px) 180px, 300px" preload />
                 </div>
               </Link>
             </div>
@@ -214,7 +208,7 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
               <div className="hidden md:flex items-center justify-end relative">
                 {/* The wrapper fades the toggle out; the button keeps the shared icon-button transition. */}
                 <div
-                  className={`-mr-1 transition-[opacity,transform,visibility] duration-200 ease-out ${
+                  className={`transition-[opacity,transform,visibility] duration-200 ease-out ${
                     searchOpen ? "invisible opacity-0 scale-95" : "visible opacity-100 scale-100"
                   }`}
                 >
@@ -270,10 +264,12 @@ export default function Header({ latestIssueUrl }: { latestIssueUrl?: string }) 
                 aria-expanded={searchOpen}
                 aria-controls="mobile-search"
                 onClick={() => (searchOpen ? setSearchOpen(false) : openSearch(mobileInputRef))}
-                className={iconButtonClass("ghost", "md:hidden -mr-3 relative z-10")}
+                className={iconButtonClass("ghost", "md:hidden relative z-10")}
               >
                 {searchOpen ? <CloseIcon /> : <SearchIcon />}
               </button>
+
+              <ThemeToggle className="-mr-3" />
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Logo from "@/components/ui/Logo";
 import Link from "next/link";
 import { SECTIONS, sectionHref } from "@/lib/format";
 import { iconButtonClass, navLinkClass } from "@/components/ui/primitives";
@@ -17,13 +17,7 @@ export default function Footer() {
           <div className="space-y-4 md:space-y-6 flex flex-col items-center md:items-start">
             <Link href="/" className="block">
               <div className="relative w-[190px] md:w-[240px] aspect-[2.5/1]">
-                <Image
-                  src="/logo-header.png"
-                  alt="The Manila Collegian home"
-                  fill
-                  sizes="(max-width: 768px) 190px, 240px"
-                  className="object-contain"
-                />
+                <Logo sizes="(max-width: 768px) 190px, 240px" />
               </div>
             </Link>
 
