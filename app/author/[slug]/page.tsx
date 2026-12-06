@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Pagination, { parsePage } from "@/components/Pagination";
 import { PostListItem } from "@/components/ui/ListCards";
-import { EmptyState, LoadError, TextLink } from "@/components/ui/primitives";
+import { EmptyState, Kicker, LoadError, PageContainer, TextLink } from "@/components/ui/primitives";
 import { getAuthor, getPostsByAuthor } from "@/lib/api";
 import type { WPAuthor, WPPost } from "@/lib/types";
 import { postCategory, toPlainText } from "@/lib/format";
@@ -33,9 +33,9 @@ export default async function AuthorPage({ params, searchParams }: Props) {
   const res = await getAuthor(slug);
   if (!res.ok) {
     return (
-      <main className="max-w-5xl mx-auto px-6 py-16">
+      <PageContainer width="list">
         <LoadError what="author profile" />
-      </main>
+      </PageContainer>
     );
   }
   if (!res.data) notFound();
@@ -52,12 +52,10 @@ export default async function AuthorPage({ params, searchParams }: Props) {
   }
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-16">
+    <PageContainer width="list">
       <header className="mb-16 border-b border-line pb-6">
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-sans font-black uppercase tracking-widest text-brand">
-            {author.slug === "editorial-board" ? "Unsigned editorials" : "Staff Writer"}
-          </p>
+          <Kicker tone="brand">{author.slug === "editorial-board" ? "Unsigned editorials" : "Staff Writer"}</Kicker>
           <h1 className="text-4xl md:text-5xl font-serif font-black uppercase leading-tight tracking-tight break-words [overflow-wrap:anywhere] [text-wrap:balance]">
             {name}
           </h1>
@@ -93,6 +91,6 @@ export default async function AuthorPage({ params, searchParams }: Props) {
           </>
         )}
       </div>
-    </main>
+    </PageContainer>
   );
 }

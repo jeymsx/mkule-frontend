@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import IssueCard from "@/components/IssueCard";
-import { EmptyState, LoadError, PageHeader } from "@/components/ui/primitives";
+import { EmptyState, LoadError, PageContainer, PageHeader } from "@/components/ui/primitives";
 import { getIssues } from "@/lib/api";
 import { postImage } from "@/lib/format";
 
@@ -13,7 +13,7 @@ export default async function IssuesPage() {
   const issues = await getIssues();
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-16">
+    <PageContainer width="wide">
       <PageHeader title="Print Issues" />
 
       {!issues.ok ? (
@@ -33,6 +33,6 @@ export default async function IssuesPage() {
           ))}
         </ul>
       )}
-    </main>
+    </PageContainer>
   );
 }

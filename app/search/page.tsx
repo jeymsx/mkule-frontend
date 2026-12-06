@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Pagination, { parsePage } from "@/components/Pagination";
 import { PostListItem } from "@/components/ui/ListCards";
-import { EmptyState, LoadError, SectionTag, TextLink } from "@/components/ui/primitives";
+import { EmptyState, Kicker, LoadError, PageContainer, SectionTag, TextLink, kickerClass } from "@/components/ui/primitives";
 import { searchPosts } from "@/lib/api";
 import type { WPPost } from "@/lib/types";
 import { postCategory, toPlainText } from "@/lib/format";
@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 }
 
 const SORT_LINK =
-  "px-3 py-1 text-xs font-sans font-black uppercase tracking-tight rounded-sm transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.97]";
+  `hit-area px-3 py-1 ${kickerClass} rounded-sm transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.97]`;
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
@@ -37,14 +37,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const hasResults = !!res?.ok && res.items.length > 0;
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-16">
+    <PageContainer width="list">
       <header className="mb-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line-soft pb-6">
           {query ? (
             <div className="flex flex-wrap items-center gap-4 min-w-0">
               <SectionTag as="span">Search</SectionTag>
               <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
-                <span className="text-xs font-sans font-bold uppercase tracking-widest text-muted">Results for</span>
+                <Kicker as="span">Results for</Kicker>
                 <h1 className="text-lg font-serif font-bold italic text-ink-soft leading-snug min-w-0 break-words [overflow-wrap:anywhere]">
                   &ldquo;{query}&rdquo;
                 </h1>
@@ -56,7 +56,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
           {hasResults && (
             <nav aria-label="Sort results" className="flex items-center gap-2">
-              <div className="flex bg-wash-strong p-1 rounded-md">
+              <div className="flex bg-wash border border-line-soft p-1 rounded-sm">
                 <Link
                   href={newestHref}
                   aria-current={order === "desc" ? "true" : undefined}
@@ -111,6 +111,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           </div>
         </>
       )}
-    </main>
+    </PageContainer>
   );
 }

@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import PostImage from "@/components/ui/PostImage";
+import { CloseIcon, CollapseIcon, DownloadIcon, ExpandIcon } from "@/components/ui/icons";
+import { iconButtonClass, Kicker, kickerClass, textLinkClass } from "@/components/ui/primitives";
 import { toDrivePreview, toDriveView, toPlainText } from "@/lib/format";
 
 interface Props {
@@ -11,23 +13,20 @@ interface Props {
   pdfLink?: string;
 }
 
-const ICON_BUTTON =
-  "p-2 rounded-full text-muted active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-out";
-
 export default function IssueCard({ title, cover, pdfLink }: Props) {
   const name = toPlainText(title);
   const coverBox = (
-    <div className="relative rounded-xl overflow-hidden shadow-md">
+    <div className="relative rounded-card overflow-hidden shadow-raised">
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-1 bg-linear-to-r from-ink/10 to-transparent z-20 pointer-events-none"
+        className="absolute inset-y-0 left-0 w-1 bg-linear-to-r from-ink/10 to-transparent z-10 pointer-events-none"
       />
       <PostImage
         src={cover}
         alt=""
         sizes="(max-width: 768px) 50vw, 25vw"
-        className="aspect-[11/13]"
-        imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+        className="aspect-[3/4]"
+        imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
       />
     </div>
   );
@@ -37,7 +36,7 @@ export default function IssueCard({ title, cover, pdfLink }: Props) {
       <div className="min-w-0">
         {coverBox}
         <p className="mt-4 text-sm font-serif font-bold text-ink-soft line-clamp-2 [overflow-wrap:anywhere]">{name}</p>
-        <p className="text-xs uppercase tracking-widest text-muted mt-1 font-bold">PDF unavailable</p>
+        <Kicker className="mt-1">PDF unavailable</Kicker>
       </div>
     );
   }
@@ -104,13 +103,13 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="group block w-full min-w-0 text-left active:scale-[0.99] transition-transform duration-150 ease-out"
+        className="group block w-full min-w-0 text-left active:scale-[0.97] transition-transform duration-200 ease-out"
       >
         {cover}
-        <span className="mt-4 block text-sm font-serif font-bold text-ink-soft group-hover:text-brand transition-colors duration-300 ease-out line-clamp-2 [overflow-wrap:anywhere]">
+        <span className="mt-4 block text-sm font-serif font-bold text-ink-soft group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]">
           {name}
         </span>
-        <span className="mt-1 block text-xs uppercase tracking-widest text-muted font-bold">
+        <span className={`mt-1 block ${kickerClass} text-muted`}>
           Read Issue <span aria-hidden="true">→</span>
         </span>
       </button>
@@ -125,8 +124,8 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
         className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 p-4 sm:p-6 bg-ink/80 backdrop-blur-sm backdrop:bg-transparent open:flex items-center justify-center opacity-0 open:opacity-100 starting:open:opacity-0 transition-[opacity,display,overlay] transition-discrete duration-200 ease-out"
       >
         <div
-          className={`flex flex-col overflow-hidden bg-paper shadow-2xl ${
-            isFullscreen ? "fixed inset-0 rounded-none" : "relative w-full max-w-6xl h-[80dvh] md:h-[90dvh] rounded-2xl"
+          className={`flex flex-col overflow-hidden bg-paper shadow-overlay ${
+            isFullscreen ? "fixed inset-0 rounded-none" : "relative w-full max-w-6xl h-[80dvh] md:h-[90dvh] rounded-card"
           }`}
         >
           <div
@@ -155,7 +154,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open PDF in a new tab"
-                className={`${ICON_BUTTON} hover:text-brand hover:bg-wash`}
+                className={iconButtonClass("ghost")}
               >
                 <DownloadIcon />
               </a>
@@ -164,7 +163,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
                 onClick={() => setIsFullscreen((f) => !f)}
                 aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
                 aria-pressed={isFullscreen}
-                className={`${ICON_BUTTON} hover:text-brand hover:bg-wash hidden sm:block`}
+                className={iconButtonClass("ghost", "max-sm:hidden")}
               >
                 {isFullscreen ? <CollapseIcon /> : <ExpandIcon />}
               </button>
@@ -174,7 +173,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className={`${ICON_BUTTON} hover:text-paper hover:bg-ink`}
+                className={iconButtonClass("ghost")}
               >
                 <CloseIcon />
               </button>
@@ -189,7 +188,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
                   href={viewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-brand font-sans font-black uppercase tracking-widest text-xs border-b border-brand pb-1"
+                  className={textLinkClass}
                 >
                   Open in Google Drive
                 </a>
@@ -201,7 +200,7 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
                 title={`${name} (PDF)`}
                 allow="autoplay"
                 onLoad={() => setLoaded(true)}
-                className={`absolute inset-0 w-full h-full shadow-inner transition-opacity duration-200 ease-out ${
+                className={`absolute inset-0 w-full h-full transition-opacity duration-200 ease-out ${
                   loaded ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               />
@@ -210,60 +209,5 @@ function IssueReader({ name, cover, pdfLink }: { name: string; cover: ReactNode;
         </div>
       </dialog>
     </div>
-  );
-}
-
-const iconProps = {
-  xmlns: "http://www.w3.org/2000/svg",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  strokeWidth: 2,
-  stroke: "currentColor",
-  className: "w-5 h-5",
-  "aria-hidden": true,
-  focusable: false,
-} as const;
-
-function CloseIcon() {
-  return (
-    <svg {...iconProps}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg {...iconProps}>
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M7.5 12.75l4.5 4.5m0 0l4.5-4.5m-4.5 4.5V3"
-      />
-    </svg>
-  );
-}
-
-function ExpandIcon() {
-  return (
-    <svg {...iconProps}>
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
-      />
-    </svg>
-  );
-}
-
-function CollapseIcon() {
-  return (
-    <svg {...iconProps}>
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z"
-      />
-    </svg>
   );
 }

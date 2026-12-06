@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import type { ReactElement } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReadingProgress from "@/components/ReadingProgress";
 import PostImage from "@/components/ui/PostImage";
 import { RelatedCard } from "@/components/ui/ListCards";
-import { EmptyState, Rule, SectionTag } from "@/components/ui/primitives";
+import { FacebookIcon, XIcon } from "@/components/ui/icons";
+import {
+  EmptyState,
+  Kicker,
+  PageContainer,
+  Rule,
+  SectionTag,
+  iconButtonClass,
+  kickerClass,
+} from "@/components/ui/primitives";
 import { getAllPostSlugs, getPost, getRelatedPosts } from "@/lib/api";
 import type { WPPost } from "@/lib/types";
 import {
@@ -59,11 +67,11 @@ export default async function Article({ params }: Props) {
 
   if (!res.ok) {
     return (
-      <main className="max-w-4xl mx-auto px-6 py-16">
+      <PageContainer width="reading">
         <EmptyState tone="error" title="We couldn't load this article.">
           The newsroom server isn&apos;t responding right now. Please try again in a few minutes.
         </EmptyState>
-      </main>
+      </PageContainer>
     );
   }
   if (!res.data) notFound();
@@ -113,22 +121,19 @@ export default async function Article({ params }: Props) {
 
       <ReadingProgress />
 
-      <main className="max-w-4xl mx-auto px-6 py-16">
+      <PageContainer width="reading">
         <div className="flex flex-wrap items-center gap-3 gap-y-2 mb-6">
           <SectionTag as="span" size="md">
             {category}
           </SectionTag>
           <Rule className="bg-line-soft" />
           <div className="ml-auto flex flex-col items-end min-w-0 text-right">
-            <time
-              dateTime={post.date}
-              className="text-xs font-sans font-bold uppercase tracking-widest text-muted"
-            >
+            <time dateTime={post.date} className={`${kickerClass} text-muted`}>
               {formatLongDate(post.date)} • {formatTime(post.date)} PHT
             </time>
-            <span className="text-xs font-sans font-black uppercase tracking-widest text-brand">
+            <Kicker as="span" tone="brand">
               {readingTime(post.content?.rendered)} min read
-            </span>
+            </Kicker>
           </div>
         </div>
 
@@ -154,13 +159,11 @@ export default async function Article({ params }: Props) {
               {initial}
             </div>
             <div className="flex flex-col justify-center min-w-0">
-              <p className="text-xs font-sans font-black uppercase tracking-widest text-muted leading-none mb-1">
-                Written By
-              </p>
+              <Kicker className="leading-none mb-1">Written By</Kicker>
               {authorSlug ? (
                 <Link
                   href={`/author/${authorSlug}`}
-                  className="font-serif font-bold text-base leading-snug text-ink-soft break-words [overflow-wrap:anywhere] hover:text-brand transition-colors duration-200"
+                  className="hit-area font-serif font-bold text-base leading-snug text-ink-soft break-words [overflow-wrap:anywhere] hover:text-brand transition-colors duration-150"
                 >
                   {authorName}
                 </Link>
@@ -173,9 +176,9 @@ export default async function Article({ params }: Props) {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:block text-xs font-sans font-black uppercase tracking-widest text-muted">
+            <Kicker as="span" className="hidden sm:block">
               Share
-            </span>
+            </Kicker>
             <div className="flex gap-2">
               <ShareButton platform="facebook" url={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} />
               <ShareButton platform="x" url={`https://twitter.com/intent/tweet?url=${encodedUrl}`} />
@@ -190,7 +193,7 @@ export default async function Article({ params }: Props) {
               alt={toPlainText(media.alt_text)}
               priority
               sizes="(max-width: 896px) 100vw, 848px"
-              className="aspect-[16/9] rounded-2xl shadow-sm"
+              className="aspect-[16/9] rounded-card shadow-raised"
             />
             {media.caption?.rendered && (
               <figcaption
@@ -205,9 +208,7 @@ export default async function Article({ params }: Props) {
         {body.trim() && <article className="article-content" dangerouslySetInnerHTML={{ __html: body }} />}
 
         <div className="mt-16 pt-8 border-t border-line-soft">
-          <p className="text-xs font-sans font-black uppercase tracking-widest text-muted mb-4 text-center">
-            End of Article
-          </p>
+          <Kicker className="mb-4 text-center">End of Article</Kicker>
           <div className="flex justify-center">
             <div aria-hidden="true" className="h-1 w-12 bg-brand rounded-full" />
           </div>
@@ -215,9 +216,9 @@ export default async function Article({ params }: Props) {
 
         {related?.ok && related.items.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-24 pt-12 border-t border-line-soft">
-            <h2 id="related-heading" className="text-xs font-black uppercase tracking-widest text-muted mb-10">
+            <Kicker as="h2" id="related-heading" className="mb-10">
               More from this section
-            </h2>
+            </Kicker>
             <div className="grid md:grid-cols-3 gap-10">
               {related.items.map((p: WPPost) => (
                 <RelatedCard key={p.id} post={p} />
@@ -225,7 +226,7 @@ export default async function Article({ params }: Props) {
             </div>
           </section>
         )}
-      </main>
+      </PageContainer>
     </>
   );
 }
@@ -237,29 +238,22 @@ const SHARE_LABELS: Record<SharePlatform, string> = {
   x: "Share on X",
 };
 
-const SHARE_ICONS: Record<SharePlatform, ReactElement> = {
-  facebook: (
-    <svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
-      <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
-    </svg>
-  ),
-  x: (
-    <svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" className="w-3.5 h-3.5">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  ),
+const SHARE_ICONS: Record<SharePlatform, typeof FacebookIcon> = {
+  facebook: FacebookIcon,
+  x: XIcon,
 };
 
 function ShareButton({ platform, url }: { platform: SharePlatform; url: string }) {
+  const Icon = SHARE_ICONS[platform];
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${SHARE_LABELS[platform]} (opens in a new tab)`}
-      className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-muted hover:text-brand hover:border-brand transition-[color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
+      className={iconButtonClass("outline")}
     >
-      {SHARE_ICONS[platform]}
+      <Icon size="sm" />
     </a>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PostImage from "@/components/ui/PostImage";
-import { Eyebrow } from "@/components/ui/primitives";
+import { Eyebrow, PostMeta } from "@/components/ui/primitives";
 import type { WPPost } from "@/lib/types";
 import { formatLongDate, postAuthor, postAuthorName, postHref, postImage, toPlainText } from "@/lib/format";
 
@@ -14,55 +14,37 @@ const VARIANTS = {
   section: {
     article: "grid md:grid-cols-12 gap-6 pb-12",
     media: "md:col-span-4",
-    image: "aspect-[4/3] rounded-lg shadow-sm",
-    img: "transition-transform duration-500 ease-out group-hover:scale-105",
+    image: "aspect-[4/3] rounded-card shadow-raised",
+    img: "transition-transform duration-300 ease-out group-hover:scale-105",
     sizes: "(max-width: 768px) 100vw, 260px",
     body: "md:col-span-8 space-y-3",
     headline: "text-2xl",
-    excerpt: "text-ink-3 line-clamp-2 font-normal tracking-tight",
-    byline: "pt-1 flex flex-col gap-0.5",
-    author: "text-muted",
+    excerpt: "line-clamp-2 font-normal tracking-tight",
+    byline: "pt-1",
   },
   author: {
     article: "grid md:grid-cols-12 gap-8 pb-12",
     media: "md:col-span-4",
-    image: "aspect-[4/3] rounded-sm shadow-sm",
-    img: "transition-transform duration-500 ease-out group-hover:scale-105",
+    image: "aspect-[4/3] rounded-card shadow-raised",
+    img: "transition-transform duration-300 ease-out group-hover:scale-105",
     sizes: "(max-width: 768px) 100vw, 300px",
     body: "md:col-span-8 space-y-3",
     headline: "text-xl md:text-2xl",
-    excerpt: "text-muted line-clamp-2 font-normal",
-    byline: "pt-2 flex flex-col gap-1",
-    author: "text-ink-soft",
+    excerpt: "line-clamp-2 font-normal",
+    byline: "pt-2",
   },
   search: {
     article: "flex flex-col md:flex-row gap-6 md:gap-10 pb-10",
     media: "md:w-[35%] shrink-0",
-    image: "aspect-[16/10] rounded-md shadow-sm",
-    img: "grayscale-[0.3] transition-[transform,filter] duration-400 ease-out group-hover:grayscale-0 group-hover:scale-105",
+    image: "aspect-[16/9] rounded-card shadow-raised",
+    img: "grayscale-[0.3] transition-[transform,filter] duration-300 ease-out group-hover:grayscale-0 group-hover:scale-105",
     sizes: "(max-width: 768px) 100vw, 340px",
     body: "flex-1 flex flex-col justify-center space-y-2.5",
     headline: "text-xl md:text-2xl",
-    excerpt: "text-ink-3 line-clamp-2 md:line-clamp-3 font-normal tracking-tight max-w-2xl",
+    excerpt: "line-clamp-2 md:line-clamp-3 font-normal tracking-tight max-w-2xl",
     byline: "pt-2",
-    author: "text-ink-soft",
   },
 } as const;
-
-/** "/ Author" byline, linked to the author page when there is one. */
-function Byline({ post, linked, className }: { post: WPPost; linked: boolean; className: string }) {
-  const name = toPlainText(postAuthorName(post));
-  const slug = postAuthor(post)?.slug;
-  const classes = `text-xs font-bold uppercase tracking-widest break-words [overflow-wrap:anywhere] ${className}`;
-
-  return linked && slug ? (
-    <Link href={`/author/${slug}`} className={`${classes} hover:text-brand transition-colors duration-200`}>
-      / {name}
-    </Link>
-  ) : (
-    <p className={classes}>/ {name}</p>
-  );
-}
 
 /** Story row used by the section, author and search listings. */
 export function PostListItem({
@@ -79,16 +61,7 @@ export function PostListItem({
   const v = VARIANTS[variant];
   const href = postHref(post);
   const excerpt = toPlainText(post.excerpt.rendered);
-  const date = (
-    <time
-      dateTime={post.date}
-      className={`text-xs uppercase tracking-widest text-muted ${
-        variant === "search" ? "font-sans font-bold whitespace-nowrap" : "font-normal"
-      }`}
-    >
-      {formatLongDate(post.date)}
-    </time>
-  );
+  const authorSlug = postAuthor(post)?.slug;
 
   return (
     <article className={`group border-b border-line-soft last:border-0 ${v.article}`}>
@@ -103,24 +76,33 @@ export function PostListItem({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Eyebrow className="min-w-0 break-words">{eyebrow}</Eyebrow>
             <div aria-hidden="true" className="h-px w-6 bg-line" />
-            {date}
+            <time
+              dateTime={post.date}
+              className="text-xs font-sans font-bold uppercase tracking-widest text-muted whitespace-nowrap"
+            >
+              {formatLongDate(post.date)}
+            </time>
           </div>
         ) : (
           <Eyebrow className="break-words">{eyebrow}</Eyebrow>
         )}
 
         <h2
-          className={`font-serif font-bold leading-tight group-hover:text-brand transition-colors ${HEADLINE_WRAP} ${v.headline}`}
+          className={`font-serif font-bold leading-tight group-hover:text-brand transition-colors duration-150 ${HEADLINE_WRAP} ${v.headline}`}
         >
-          <Link href={href}>{toPlainText(post.title.rendered)}</Link>
+          <Link href={href} className="block py-2.5 -my-2.5">{toPlainText(post.title.rendered)}</Link>
         </h2>
 
-        {excerpt && <p className={`text-sm leading-relaxed break-words ${v.excerpt}`}>{excerpt}</p>}
+        {excerpt && <p className={`text-sm text-muted leading-relaxed break-words ${v.excerpt}`}>{excerpt}</p>}
 
-        <div className={v.byline}>
-          <Byline post={post} linked={showAuthorLink} className={v.author} />
-          {variant !== "search" && date}
-        </div>
+        <PostMeta
+          className={v.byline}
+          author={toPlainText(postAuthorName(post))}
+          authorHref={showAuthorLink && authorSlug ? `/author/${authorSlug}` : undefined}
+          date={variant === "search" ? undefined : post.date}
+          dateFormat="long"
+          layout="stacked"
+        />
       </div>
     </article>
   );
@@ -138,28 +120,27 @@ export function RelatedCard({ post }: { post: WPPost }) {
           src={postImage(post)?.source_url}
           alt=""
           sizes="(max-width: 768px) 100vw, 280px"
-          className="aspect-[4/3] rounded-sm shadow-sm"
-          imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
+          className="aspect-[4/3] rounded-card shadow-raised"
+          imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
         />
       </Link>
 
       <div className="space-y-2">
         <h3
-          className={`font-serif font-bold text-lg leading-snug group-hover:text-brand transition-colors line-clamp-3 ${HEADLINE_WRAP}`}
+          className={`font-serif font-bold text-lg leading-snug group-hover:text-brand transition-colors duration-150 line-clamp-3 ${HEADLINE_WRAP}`}
         >
-          <Link href={href}>{toPlainText(post.title.rendered)}</Link>
+          <Link href={href} className="block py-2.5 -my-2.5">{toPlainText(post.title.rendered)}</Link>
         </h3>
 
         {excerpt && <p className="text-muted line-clamp-2 font-normal leading-snug mt-2 break-words">{excerpt}</p>}
 
-        <div className="pt-2 flex flex-col gap-0.5">
-          <p className="text-xs font-bold uppercase tracking-widest text-ink-soft break-words [overflow-wrap:anywhere]">
-            / {toPlainText(postAuthorName(post))}
-          </p>
-          <time dateTime={post.date} className="text-xs font-normal uppercase tracking-widest text-muted">
-            {formatLongDate(post.date)}
-          </time>
-        </div>
+        <PostMeta
+          className="pt-2"
+          author={toPlainText(postAuthorName(post))}
+          date={post.date}
+          dateFormat="long"
+          layout="stacked"
+        />
       </div>
     </article>
   );
