@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Merriweather, Libre_Franklin } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -61,7 +61,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Footer />
         <ScrollToTop />
 
-        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+        {/* Analytics loads after the page is idle (lazyOnload) so it never competes with
+            the first render; on phones it was ~470ms of main-thread blocking. */}
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+            <Script id="ga-init" strategy="lazyOnload">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",${JSON.stringify(GA_ID)});`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
