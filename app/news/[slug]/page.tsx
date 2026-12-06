@@ -15,6 +15,7 @@ import {
   kickerClass,
 } from "@/components/ui/primitives";
 import { getAllPostSlugs, getPost, getRelatedPosts } from "@/lib/api";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata, SITE_NAME } from "@/lib/seo";
 import type { WPPost } from "@/lib/types";
 import {
   SITE_URL,
@@ -26,6 +27,7 @@ import {
   postHref,
   postImage,
   readingTime,
+  sectionHref,
   toExcerpt,
   toPlainText,
 } from "@/lib/format";
@@ -43,24 +45,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!res.data) return { title: "Article not found" };
 
   const post = res.data;
-  const title = toPlainText(post.title.rendered);
-  const description = toExcerpt(post.excerpt.rendered).slice(0, 160);
-  const img = postImage(post)?.source_url;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: `/news/${slug}` },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      publishedTime: post.date,
-      url: `/news/${slug}`,
-      images: img ? [img] : [],
-    },
-  };
+  return pageMetadata({
+    title: toPlainText(post.title.rendered),
+    description: postDescription(post),
+    path: postHref(post),
+    image: postImage(post)?.source_url,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.modified ?? post.date,
+    section: toPlainText(postCategory(post)),
+  });
 }
+
+/** The dek when the article has one, otherwise the excerpt, for meta and JSON-LD descriptions. */
+function postDescription(post: WPPost) {
+  return (post.acf?.dek ? toPlainText(post.acf.dek) : toExcerpt(post.excerpt.rendered)).slice(0, 160);
+}
+
+/** Sections that open with a drop cap: long-form and opinion writing, not hard news. */
+const DROP_CAP_SECTIONS = new Set(["Features", "Culture", "Opinion", "Editorial"]);
+
+/** Edits made a day or more after publishing get a visible "Updated" line. */
+const UPDATE_THRESHOLD_MS = 24 * 60 * 60 * 1000;
 
 export default async function Article({ params }: Props) {
   const { slug } = await params;
@@ -94,6 +100,9 @@ export default async function Article({ params }: Props) {
 
   const media = postImage(post);
   const body = post.content?.rendered ?? "";
+  const dek = post.acf?.dek ? toPlainText(post.acf.dek) : "";
+  const lang = post.acf?.lang || undefined;
+  const isUpdated = !!post.modified && new Date(post.modified).getTime() - new Date(post.date).getTime() >= UPDATE_THRESHOLD_MS;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -108,37 +117,57 @@ export default async function Article({ params }: Props) {
       name: "The Manila Collegian",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-header.png` },
     },
-    description: toExcerpt(post.excerpt.rendered).slice(0, 160),
+    description: postDescription(post),
+    articleSection: category,
+    inLanguage: lang ?? "en",
+    isAccessibleForFree: true,
     url: articleUrl,
     mainEntityOfPage: articleUrl,
   };
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: SITE_NAME, path: "/" },
+    { name: category, path: sectionHref(category) },
+    { name: toPlainText(post.title.rendered), path: postHref(post) },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLdScript(jsonLd)}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
 
       <ReadingProgress />
 
       <PageContainer width="reading">
         <div className="flex flex-wrap items-center gap-3 gap-y-2 mb-6">
-          <SectionTag as="span" size="md">
-            {category}
-          </SectionTag>
+          {/* The section tag doubles as the breadcrumb back to the section page. */}
+          <nav aria-label="Breadcrumb">
+            <Link href={sectionHref(category)} className="hit-area inline-block transition-opacity duration-150 hover:opacity-80">
+              <SectionTag as="span" size="md">
+                {category}
+              </SectionTag>
+            </Link>
+          </nav>
           <Rule className="bg-line-soft" />
           <div className="ml-auto flex flex-col items-end min-w-0 text-right">
             <time dateTime={post.date} className={`${kickerClass} text-muted`}>
               {formatLongDate(post.date)} • {formatTime(post.date)} PHT
             </time>
+            {isUpdated && post.modified && (
+              <Kicker as="span">
+                Updated <time dateTime={post.modified}>{formatLongDate(post.modified)}</time>
+              </Kicker>
+            )}
             <Kicker as="span" tone="brand">
               {readingTime(post.content?.rendered)} min read
             </Kicker>
           </div>
         </div>
 
-        <div className="mb-10">
+        <div className="mb-10" lang={lang}>
           {post.acf?.kicker && (
             <p className="text-xs md:text-sm font-sans font-bold uppercase tracking-widest text-muted mb-4 break-words [overflow-wrap:anywhere]">
               {toPlainText(post.acf.kicker)}
@@ -149,6 +178,12 @@ export default async function Article({ params }: Props) {
             className="text-4xl md:text-6xl font-serif font-black leading-[1.05] tracking-tight break-words [overflow-wrap:anywhere]"
             dangerouslySetInnerHTML={{ __html: post.title.rendered }}
           />
+
+          {dek && (
+            <p className="mt-6 max-w-2xl font-serif italic text-xl md:text-2xl leading-snug text-ink-body [overflow-wrap:anywhere]">
+              {dek}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-4 py-6 border-y border-line-soft mb-12">
@@ -206,7 +241,13 @@ export default async function Article({ params }: Props) {
         )}
 
         {/* Image-only posts (Grafx, photo essays) legitimately have no body. */}
-        {body.trim() && <article className="article-content" dangerouslySetInnerHTML={{ __html: body }} />}
+        {body.trim() && (
+          <article
+            lang={lang}
+            className={`article-content ${DROP_CAP_SECTIONS.has(category) ? "has-drop-cap" : ""}`}
+            dangerouslySetInnerHTML={{ __html: body }}
+          />
+        )}
 
         <div className="mt-16 pt-8 border-t border-line-soft">
           <Kicker className="mb-4 text-center">End of Article</Kicker>

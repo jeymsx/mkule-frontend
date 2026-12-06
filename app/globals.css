@@ -218,6 +218,8 @@
 /* ================= ARTICLE TYPOGRAPHY ================= */
 
 .article-content {
+  /* About 65–70 characters per line at 20px: the comfortable reading measure. */
+  max-width: 42rem;
   font-family: var(--font-sans);
   font-size: var(--text-lg); /* 18px */
   line-height: 1.8;
@@ -234,6 +236,33 @@
 
 .article-content p {
   margin-bottom: 2rem;
+}
+
+/*
+ * Drop cap for long-form and opinion pieces (Features, Culture, Opinion,
+ * Editorial): a three-line initial in the headline serif. initial-letter
+ * aligns it to the text lines where supported; older browsers get a float.
+ * It is pure styling, so screen readers still read the first word whole.
+ */
+.article-content.has-drop-cap > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--color-brand);
+}
+
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .article-content.has-drop-cap > p:first-of-type::first-letter {
+    float: none;
+    margin: 0 0.12em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+  }
 }
 
 .article-content h1,
