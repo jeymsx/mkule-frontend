@@ -60,7 +60,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </Suspense>
 
         <div id="main" tabIndex={-1} className="outline-none">
-          {children}
+          {/* If a page's client JS is still loading when hydration reaches it, this boundary waits for it
+              on its own. Without it React replays #main and can fail hydration (React error #418). */}
+          <Suspense fallback={null}>{children}</Suspense>
         </div>
 
         <Footer />
