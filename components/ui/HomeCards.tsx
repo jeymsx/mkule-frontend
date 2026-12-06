@@ -1,91 +1,102 @@
 import Link from "next/link";
 import PostImage from "./PostImage";
-import { ArrowLink, Eyebrow, PostMeta, SectionTag } from "./primitives";
-import { postAuthorName, postCategory, postHref, postImage, sectionHref, toPlainText, toExcerpt } from "@/lib/format";
+import { ArrowLink, Eyebrow, PostMeta } from "./primitives";
+import { postAuthorName, postCategory, postHref, postImage, toExcerpt, toPlainText } from "@/lib/format";
 import type { WPPost } from "@/lib/types";
 
-/** Section tag with a "View All" link to that section's page. */
-export function SectionHeading({ title, className = "" }: { title: string; className?: string }) {
+/**
+ * Newspaper section header: a heavy rule on top, the section name in the
+ * headline serif, and a link to everything in that section.
+ */
+export function SectionHeading({
+  title,
+  href,
+  linkLabel = "View All",
+  id,
+  className = "",
+}: {
+  title: string;
+  href: string;
+  linkLabel?: string;
+  id?: string;
+  className?: string;
+}) {
   return (
-    <div className={`flex justify-between items-center gap-4 ${className}`}>
-      <SectionTag>{title}</SectionTag>
-      <ArrowLink href={sectionHref(title)}>View All</ArrowLink>
+    <div className={`flex items-baseline justify-between gap-4 border-t-2 border-ink pt-3 ${className}`}>
+      <h2 id={id} className="font-serif font-black text-2xl leading-tight tracking-tight text-ink">
+        {title}
+      </h2>
+      <ArrowLink href={href}>{linkLabel}</ArrowLink>
     </div>
   );
 }
 
-/** Image, headline, excerpt and byline stacked; used in the home section grids. */
-export function CompactCard({
-  post,
-  sizes = "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw",
-}: {
-  post: WPPost;
-  sizes?: string;
-}) {
+/** A section's lead story: image, headline, excerpt and byline. */
+export function SectionLead({ post }: { post: WPPost }) {
   const excerpt = toExcerpt(post.excerpt.rendered);
   return (
-    <Link href={postHref(post)} className="group block min-w-0 space-y-4">
-      <PostImage
-        src={postImage(post)?.source_url}
-        alt=""
-        sizes={sizes}
-        className="aspect-[4/3] rounded-card shadow-raised"
-        imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
-      />
-      <div className="space-y-3">
-        <h3
-          className="font-serif font-bold text-lg leading-tight group-hover:text-brand transition-colors duration-150 ease-out [overflow-wrap:anywhere]"
-          dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+    <article className="group min-w-0 space-y-4">
+      <Link href={postHref(post)} tabIndex={-1} aria-hidden="true" className="block">
+        <PostImage
+          src={postImage(post)?.source_url}
+          alt=""
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="aspect-[4/3] rounded-card shadow-raised"
+          imgClassName="transition-transform duration-300 ease-out group-hover:scale-105"
         />
-        {excerpt && <p className="text-sm text-muted line-clamp-2 font-normal leading-relaxed">{excerpt}</p>}
+      </Link>
+      <div className="space-y-3">
+        <Link href={postHref(post)} className="block py-2 -my-2">
+          <h3
+            className="font-serif font-bold text-xl leading-snug group-hover:text-brand transition-colors duration-150 ease-out [overflow-wrap:anywhere]"
+            dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+          />
+        </Link>
+        {excerpt && <p className="text-sm text-muted line-clamp-3 leading-relaxed [overflow-wrap:anywhere]">{excerpt}</p>}
         <PostMeta author={postAuthorName(post)} date={post.date} />
       </div>
-    </Link>
+    </article>
   );
 }
 
-const SIDE_LIST = {
-  /** Home page "Latest" sidebar. */
-  latest: {
-    link: "gap-3 border-line-soft",
-    thumb: "col-span-3 rounded-sm",
-    img: "grayscale-[0.3] group-hover:grayscale-0 transition-[filter] duration-300 ease-out",
-    sizes: "100px",
-    text: "col-span-9 space-y-1",
-    title: "text-base leading-tight",
-    showCategory: true,
-  },
-  /** Opinion column next to the editorial. */
-  opinion: {
-    link: "gap-4 border-line-soft",
-    thumb: "col-span-4 rounded-card shadow-raised",
-    img: "transition-transform duration-300 ease-out group-hover:scale-105",
-    sizes: "120px",
-    text: "col-span-8 space-y-2",
-    title: "text-base leading-snug",
-    showCategory: false,
-  },
-} as const;
+/** More headlines under a section lead, text only. */
+export function SectionMore({ posts }: { posts: WPPost[] }) {
+  if (posts.length === 0) return null;
+  return (
+    <ul className="mt-6 border-t border-line-soft">
+      {posts.map((post) => (
+        <li key={post.id} className="border-b border-line-soft">
+          <Link href={postHref(post)} className="group block py-4">
+            <h3
+              className="font-serif font-bold text-base leading-snug group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]"
+              dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+            />
+            <PostMeta author={postAuthorName(post)} date={post.date} className="mt-2" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-/** Thumbnail plus headline row, separated by hairlines. */
-export function SideListCard({ post, variant }: { post: WPPost; variant: keyof typeof SIDE_LIST }) {
-  const v = SIDE_LIST[variant];
+/** Thumbnail plus headline row for the home page "Latest" list. */
+export function SideListCard({ post }: { post: WPPost }) {
   return (
     <Link
       href={postHref(post)}
-      className={`group grid grid-cols-12 items-start border-b pb-6 last:border-0 last:pb-0 ${v.link}`}
+      className="group grid grid-cols-12 items-start gap-3 border-b border-line-soft pb-6 last:border-0 last:pb-0"
     >
       <PostImage
         src={postImage(post)?.source_url}
         alt=""
-        sizes={v.sizes}
-        className={`aspect-square ${v.thumb}`}
-        imgClassName={v.img}
+        sizes="100px"
+        className="aspect-square col-span-3 rounded-sm"
+        imgClassName="grayscale-[0.3] group-hover:grayscale-0 transition-[filter] duration-300 ease-out"
       />
-      <div className={`min-w-0 ${v.text}`}>
-        {v.showCategory && <Eyebrow className="mb-1">{toPlainText(postCategory(post))}</Eyebrow>}
+      <div className="min-w-0 col-span-9 space-y-1">
+        <Eyebrow className="mb-1">{toPlainText(postCategory(post))}</Eyebrow>
         <h3
-          className={`font-serif font-bold ${v.title} group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]`}
+          className="font-serif font-bold text-base leading-tight group-hover:text-brand transition-colors duration-150 ease-out line-clamp-2 [overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: post.title.rendered }}
         />
         <PostMeta author={postAuthorName(post)} date={post.date} />
